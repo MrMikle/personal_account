@@ -70,7 +70,7 @@ src/config    — конфигурация окружения
 ### 1. Клонировать репозиторий и открыть папку проекта
 
 ```bash
-git clone "https://git.hits.tsu.ru/MikhailSakharov-Projects/adv-react-AdvancedFront_2026_2"
+git clone "https://github.com/MrMikle/personal_account"
 cd adv-react-AdvancedFront_2026_2
 ```
 
