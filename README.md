@@ -71,7 +71,7 @@ src/config    — конфигурация окружения
 
 ```bash
 git clone "https://github.com/MrMikle/personal_account"
-cd adv-react-AdvancedFront_2026_2
+cd personal_account
 ```
 
 ### 2. Установить зависимости
