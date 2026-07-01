@@ -1,0 +1,12 @@
+{
+    "title": "Useful services",
+    "home": "Home",
+    "termsOfDistribution": "Terms of distribution",
+    "openSite": "Go to site",
+    "loading": "Loading useful services...",
+    "loadError": "Could not load useful services",
+    "empty": "Useful services not found",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page"
+}

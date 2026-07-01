@@ -1,0 +1,176 @@
+.adminEventsListSkeleton {
+    display: grid;
+    width: 100%;
+    gap: 24px;
+
+    &__list {
+        display: grid;
+        gap: 24px;
+    }
+
+    &__item {
+        display: grid;
+        grid-template-columns: clamp(220px, 24vw, 320px) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 24px;
+        padding: 32px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+    }
+
+    &__picture {
+        align-self: stretch;
+        width: 100%;
+        min-width: 0;
+        min-height: 184px;
+        border-radius: var(--radius-base);
+    }
+
+    &__content {
+        display: grid;
+        align-content: start;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    &__headerBlock {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    &__header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        min-width: 0;
+        gap: 16px;
+    }
+
+    &__title {
+        width: min(100%, 620px);
+        height: 28px;
+        border-radius: 6px;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        padding-top: 2px;
+    }
+
+    &__actionIcon {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+    }
+
+    &__badge {
+        width: 120px;
+        height: 30px;
+        border-radius: var(--radius-base);
+    }
+
+    &__meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        min-width: 0;
+        gap: 24px;
+    }
+
+    &__meta + &__meta {
+        padding-top: 12px;
+        border-top: 1px solid var(--color-divider);
+    }
+
+    &__field {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    &__label {
+        width: 130px;
+        height: 16px;
+        border-radius: 4px;
+    }
+
+    &__value {
+        width: min(320px, 80%);
+        height: 20px;
+        border-radius: 4px;
+    }
+
+    &__pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    &__paginationItem {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-base);
+    }
+
+    &__picture,
+    &__title,
+    &__badge,
+    &__label,
+    &__value,
+    &__actionIcon,
+    &__paginationItem {
+        background: linear-gradient(90deg, #e4e4e4 0%, #f3f3f3 50%, #e4e4e4 100%);
+        background-size: 200% 100%;
+        animation: admin-events-list-skeleton-loading 1.2s ease-in-out infinite;
+    }
+
+    @media (max-width: 700px) {
+        &__item {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+            padding: 20px;
+        }
+
+        &__picture {
+            aspect-ratio: 311 / 130;
+            min-height: 0;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__item {
+            padding: 16px;
+        }
+
+        &__header {
+            gap: 12px;
+        }
+
+        &__meta {
+            gap: 16px;
+        }
+
+        &__pagination {
+            gap: 6px;
+        }
+
+        &__paginationItem {
+            width: 32px;
+            height: 32px;
+        }
+    }
+}
+
+@keyframes admin-events-list-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}

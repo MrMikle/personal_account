@@ -1,0 +1,85 @@
+@use '@/styles/mixins' as mixins;
+
+.certificateEntityTabs {
+    min-width: 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-divider);
+
+    &__scroll {
+        display: flex;
+        align-items: stretch;
+        gap: 16px;
+        min-width: 0;
+        padding-left: 32px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__tab {
+        @include mixins.smooth-transition;
+
+        display: grid;
+        flex: 0 0 auto;
+        align-content: center;
+        gap: 2px;
+        width: max-content;
+        max-width: 420px;
+        padding: 24px 0;
+        border: none;
+        border-bottom: 3px solid transparent;
+        background: transparent;
+        color: var(--color-text-muted);
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &--active {
+            border-bottom-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        color: currentColor;
+    }
+
+    &__meta {
+        @include mixins.p1;
+
+        color: currentColor;
+    }
+
+    @media (max-width: 900px) {
+        &__scroll {
+            padding-left: 20px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__scroll {
+            padding-left: 16px;
+        }
+
+        &__tab {
+            padding-block: 20px;
+        }
+    }
+}

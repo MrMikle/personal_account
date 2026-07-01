@@ -1,0 +1,51 @@
+.registerForEventAction {
+    &__registerButton,
+    &__participatingButton,
+    &__registrationClosedButton {
+        min-width: 244px;
+    }
+
+    &__registrationClosedButton {
+        color: var(--color-text-muted);
+        border-color: var(--color-border-default);
+        cursor: not-allowed;
+
+        &:hover {
+            box-shadow: none;
+        }
+    }
+
+    &__participatingButton {
+        color: var(--color-primary);
+        border-color: var(--color-primary);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+        cursor: default;
+        opacity: 1;
+
+        &:hover,
+        &:active,
+        &:disabled {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+            box-shadow: inset 0 0 0 1px var(--color-primary);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 900px) {
+        &__registerButton,
+        &__participatingButton,
+        &__registrationClosedButton {
+            width: 244px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__registerButton,
+        &__participatingButton,
+        &__registrationClosedButton {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+}

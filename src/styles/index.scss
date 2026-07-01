@@ -1,0 +1,17 @@
+@use './variables';
+@use './reset';
+@use './typography';
+
+html {
+    scrollbar-gutter: stable;
+}
+
+html,
+body {
+    min-height: 100%;
+    background: var(--color-background);
+}
+
+body {
+    color: var(--color-text-primary);
+}

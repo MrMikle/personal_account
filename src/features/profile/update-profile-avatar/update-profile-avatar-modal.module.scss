@@ -1,0 +1,198 @@
+@use '@/styles/mixins' as mixins;
+
+.updateProfileAvatarModal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    animation: update-profile-avatar-modal-root-in 0.2s ease both;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        border: none;
+        background: rgb(0 0 0 / 35%);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        animation: update-profile-avatar-modal-backdrop-in 0.2s ease both;
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        animation: update-profile-avatar-modal-dialog-in 0.22s ease both;
+        display: grid;
+        width: min(560px, 100%);
+        min-width: 0;
+        max-width: 100%;
+        gap: 24px;
+        padding: 32px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: var(--color-surface);
+        box-shadow: 0 24px 64px rgb(0 0 0 / 16%);
+    }
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        min-width: 0;
+        gap: 16px;
+    }
+
+    &__heading {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__description {
+        @include mixins.p2;
+
+        margin: 0;
+        overflow-wrap: break-word;
+        color: var(--color-text-muted);
+    }
+
+    &__closeButton {
+        @include mixins.smooth-transition;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            color: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            color: var(--color-primary-active);
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__cropArea {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--color-background);
+    }
+
+    &__zoom {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+
+        input {
+            width: 100%;
+            min-width: 0;
+            accent-color: var(--color-primary);
+        }
+    }
+
+    &__zoomLabel {
+        @include mixins.p2;
+
+        color: var(--color-text-muted);
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    @media (max-width: 450px) {
+        padding: 16px;
+
+        &__dialog {
+            gap: 20px;
+            padding: 24px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 12px;
+
+        &__dialog {
+            padding: 16px;
+        }
+
+        &__actions {
+            align-items: center;
+            flex-direction: column-reverse;
+            grid-template-columns: 1fr;
+        }
+
+        &__actions > button {
+            width: 100%;
+        }
+    }
+}
+
+@keyframes update-profile-avatar-modal-root-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes update-profile-avatar-modal-backdrop-in {
+    from {
+        background: rgb(0 0 0 / 0%);
+    }
+
+    to {
+        background: rgb(0 0 0 / 35%);
+    }
+}
+
+@keyframes update-profile-avatar-modal-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

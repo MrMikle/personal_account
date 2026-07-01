@@ -1,0 +1,95 @@
+@use '@/styles/mixins' as mixins;
+
+.adminPage {
+    display: grid;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 24px;
+    color: var(--color-text-primary);
+
+    &__header {
+        display: grid;
+        gap: 24px;
+    }
+
+    &__title {
+        @include mixins.h1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__breadcrumbs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__breadcrumbLink,
+    &__breadcrumbCurrent,
+    &__breadcrumbSeparator {
+        @include mixins.p2;
+
+        margin: 0;
+    }
+
+    &__breadcrumbLink {
+        @include mixins.smooth-transition;
+
+        color: var(--color-text-primary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__breadcrumbCurrent {
+        color: var(--color-primary);
+    }
+
+    &__breadcrumbSeparator {
+        color: var(--color-text-primary);
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    @media (max-width: 1200px) {
+        padding-top: 64px;
+    }
+
+    @media (max-width: 600px) {
+        &__cards {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 470px) {
+        &__title {
+            font-size: var(--font-size-mobile-h1);
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding-top: 72px;
+
+        &__header {
+            gap: 16px;
+        }
+    }
+}

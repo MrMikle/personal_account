@@ -1,0 +1,77 @@
+{
+    "title": "Справки",
+    "home": "Главная",
+    "orderTitle": "Заказ справки",
+    "orderFormTitle": "Заказать справку",
+    "userTypeSelectLabel": "Тип пользователя",
+
+    "loading": "Загрузка справок...",
+    "loadError": "Не удалось загрузить справки",
+    "ownerLoading": "Загрузка данных...",
+    "ownerLoadError": "Не удалось загрузить данные пользователя",
+    "certificatesLoading": "Загрузка заказанных справок...",
+    "certificatesLoadError": "Не удалось загрузить заказанные справки",
+    "certificatesEmpty": "Заказанные справки не найдены",
+
+    "choose": "Выбрать",
+    "certificateType": "Тип справки",
+    "receiveType": "Вид справки",
+    "orderButton": "Заказать",
+    "orderSuccess": "Справка успешно заказана",
+    "orderError": "Не удалось заказать справку",
+    "alreadyInProgress": "Данный тип справки находится в работе, заказать новую нельзя.",
+    "downloadError": "Не удалось скачать файл",
+
+    "signature": "Подпись",
+    "certificateFile": "Справку",
+    "certificateFrom": "Справка от {date}",
+    "certificateTypeValue": "Тип справки: {value}",
+    "receiveTypeValue": "Вид справки: {value}",
+
+    "educationLevel": "Уровень образования",
+    "educationStatus": "Статус",
+    "educationLevelValue": "Уровень образования: {value}",
+    "educationStatusValue": "Статус: {value}",
+    "faculty": "Факультет",
+    "educationDirection": "Направление",
+    "group": "Группа",
+
+    "post": "Должность",
+    "rate": "Ставка",
+    "workplace": "Место работы",
+    "postType": "Тип должности",
+    "employmentType": "Вид занятости",
+
+    "userTypes": {
+        "Student": "Студент",
+        "Employee": "Сотрудник"
+    },
+    "certificateTypes": {
+        "ForPlaceWhereNeeded": "для предъявления по месту требования",
+        "PensionForKazakhstan": "для пенсионного фонда Казахстана"
+    },
+    "receiveTypes": {
+        "Electronic": "Электронная",
+        "Paper": "Бумажная"
+    },
+    "statuses": {
+        "ordered": "Заказано",
+        "inProcess": "В работе",
+        "finished": "Готово",
+        "created": "Создано"
+    },
+    "employmentTypes": {
+        "MainPlace": "Основное место работы",
+        "PartTime": "Частичная занятость",
+        "InnerPartTime": "По совместительству",
+        "Freelance": "Фриланс"
+    },
+    "certificateStaffTypes": {
+        "ForPlaceOfWork": "Справка с места работы",
+        "ForExperience": "Справка о стаже",
+        "ForVisa": "Справка для визы",
+        "ForWorkBookCopy": "Копия трудовой книжки"
+    },
+    "certificateFormedAtValue": "Дата и время формирования справки: {value}",
+    "showMore": "Показать ещё"
+}

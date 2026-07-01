@@ -1,0 +1,25 @@
+{
+    "home": "Back to home",
+    "whatHappened": "What happened?",
+    "support": "Please report this issue to us",
+    "403": {
+        "englishTitle": "Access denied",
+        "russianTitle": "Доступ запрещен",
+        "description": "You do not have permission to view this page."
+    },
+    "404": {
+        "englishTitle": "Page not found",
+        "russianTitle": "Страница не найдена",
+        "description": "This page probably does not exist, or the address in the browser bar is incorrect."
+    },
+    "500": {
+        "englishTitle": "Internal Server Error",
+        "russianTitle": "Ошибка сервера",
+        "description": "The server may have encountered an internal error or temporary maintenance is in progress."
+    },
+    "503": {
+        "englishTitle": "Service unavailable",
+        "russianTitle": "Сервис временно недоступен",
+        "description": "Please try refreshing the page later."
+    }
+}

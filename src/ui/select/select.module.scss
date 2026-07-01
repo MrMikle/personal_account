@@ -1,0 +1,197 @@
+@use '@/styles/mixins' as mixins;
+
+.select {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--input-gap);
+    color: var(--color-text-primary);
+
+    &__control {
+        position: relative;
+        min-height: var(--input-height);
+    }
+
+    &__label {
+        @include mixins.smooth-transition;
+        @include mixins.p2;
+
+        position: absolute;
+        top: 0;
+        left: var(--input-padding-x);
+        z-index: 2;
+        padding: 0 4px;
+        background: var(--text-field-background, var(--color-background));
+        color: var(--color-text-label);
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    &__button {
+        @include mixins.smooth-transition;
+        @include mixins.p1;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 18px;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        min-height: var(--input-height);
+        padding: var(--input-padding-y) var(--input-padding-x);
+        border: var(--input-border-width) solid var(--color-border-default);
+        border-radius: var(--input-radius);
+        outline: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        text-align: left;
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__value {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &--empty {
+            color: var(--color-text-muted);
+        }
+    }
+
+    &__chevron {
+        width: 14px;
+        height: 10px;
+        background: var(--color-text-primary);
+        mask-image: url('/icons/chevrons/chevron-black-down.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition: transform var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        z-index: var(--z-index-dropdown);
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            grid-template-rows var(--transition-duration-base) var(--transition-timing-base),
+            opacity var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__dropdown--open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    &__dropdownInner {
+        min-height: 0;
+        overflow: hidden;
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-base);
+    }
+
+    &__option {
+        @include mixins.smooth-transition;
+        @include mixins.p1;
+
+        width: 100%;
+        padding: 12px var(--input-padding-x);
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-background);
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &--active {
+            color: var(--color-primary);
+        }
+    }
+
+    &__supportingText {
+        @include mixins.smooth-transition;
+        @include mixins.p2;
+
+        margin: 0;
+        padding-left: var(--input-padding-x);
+        color: var(--color-text-primary);
+    }
+
+    &:not(&--disabled):not(&--error) {
+        &:hover,
+        &:focus-within,
+        &.select--open {
+            .select__button {
+                border-color: var(--color-border-strong);
+            }
+
+            .select__label,
+            .select__supportingText {
+                color: var(--color-text-secondary);
+            }
+        }
+    }
+
+    &--open {
+        .select__chevron {
+            transform: rotate(180deg);
+        }
+    }
+
+    &--error {
+        .select__button {
+            border-color: var(--color-error);
+        }
+
+        .select__label,
+        .select__value,
+        .select__supportingText {
+            color: var(--color-error);
+        }
+
+        .select__chevron {
+            background: var(--color-error);
+        }
+    }
+
+    &--disabled {
+        @include mixins.disabled-state;
+
+        opacity: 0.4;
+
+        .select__button {
+            border-color: var(--color-border-strong);
+        }
+    }
+
+    &--full-width {
+        width: 100%;
+    }
+}

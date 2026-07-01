@@ -1,0 +1,167 @@
+@use '@/styles/mixins' as mixins;
+
+.eventCard {
+    --event-card-picture-ratio: 260 / 184;
+
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px;
+    border-radius: var(--radius-base);
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+        @include mixins.focus-ring;
+    }
+
+    &__picture {
+        position: relative;
+        align-self: center;
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: var(--event-card-picture-ratio);
+        overflow: hidden;
+        border-radius: var(--radius-base);
+        background: var(--color-background);
+    }
+
+    &__pictureImage {
+        object-fit: cover;
+    }
+
+    &__picturePlaceholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-background);
+
+        &::before {
+            width: 52.5px;
+            height: 52.5px;
+            background: var(--color-text-primary);
+            content: '';
+            mask-image: url('/icons/common/picture-placeholder.svg');
+            mask-position: center;
+            mask-repeat: no-repeat;
+            mask-size: contain;
+        }
+    }
+
+    &__content {
+        display: grid;
+        align-content: start;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    &__header {
+        container-name: event-card-header;
+        container-type: inline-size;
+        min-width: 0;
+    }
+
+    &__headerContent {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        min-width: 0;
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__status {
+        @include mixins.p1;
+
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        padding: 5px 12px;
+        gap: 10px;
+        border-radius: var(--radius-base);
+        background: var(--color-success);
+        color: var(--color-text-inverse);
+        white-space: nowrap;
+    }
+
+    &__meta {
+        display: grid;
+        gap: 16px;
+    }
+
+    &__metaBlock {
+        display: grid;
+        gap: 8px;
+    }
+
+    &__label {
+        @include mixins.p2;
+
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    &__value {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    @media (max-width: 1200px) {
+        --event-card-picture-ratio: 215 / 219;
+    }
+
+    @media (max-width: 900px) {
+        --event-card-picture-ratio: 342 / 150;
+
+        grid-template-columns: 1fr;
+
+        &__picture {
+            align-self: auto;
+        }
+    }
+
+    @media (max-width: 600px) {
+        --event-card-picture-ratio: 488 / 150;
+
+        &__meta {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        --event-card-picture-ratio: 311 / 130;
+
+        padding: 20px;
+
+        &__meta {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+}
+
+@container event-card-header (max-width: 320px) {
+    .eventCard__headerContent {
+        display: grid;
+        justify-content: stretch;
+    }
+
+    .eventCard__status {
+        justify-self: start;
+    }
+}

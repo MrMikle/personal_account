@@ -1,0 +1,165 @@
+@use '@/styles/mixins' as mixins;
+
+.languageSwitcher {
+    --language-switcher-chevron-offset-x: 0;
+    --language-switcher-chevron-offset-y: 1px;
+
+    position: relative;
+    width: fit-content;
+    font-family: var(--font-family-secondary);
+
+    &__trigger {
+        @include mixins.smooth-transition;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 147px;
+        min-height: 44px;
+        padding: 10px 8px;
+        border: none;
+        border-radius: var(--radius-base);
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__currentLabel,
+    &__optionLabel {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-p1);
+        font-weight: var(--font-weight-regular);
+        line-height: var(--line-height-base);
+    }
+
+    &__iconGroup {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__flag {
+        width: 31px;
+        height: 21px;
+        object-fit: cover;
+    }
+
+    &__chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        transform: translate(
+            var(--language-switcher-chevron-offset-x),
+            var(--language-switcher-chevron-offset-y)
+        );
+        transform-origin: center;
+        transition: transform var(--transition-duration-base) var(--transition-timing-base);
+
+        img {
+            display: block;
+            width: auto;
+            height: auto;
+        }
+
+        &--open {
+            transform: translate(
+                    var(--language-switcher-chevron-offset-x),
+                    var(--language-switcher-chevron-offset-y)
+                )
+                rotate(180deg);
+        }
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        z-index: var(--z-index-dropdown);
+        display: grid;
+        width: 147px;
+        padding: 12px 8px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        animation: dropdown-enter var(--transition-duration-base) var(--transition-timing-base);
+        transform: translateX(-50%);
+        transform-origin: top center;
+    }
+
+    &__option {
+        @include mixins.smooth-transition;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 25px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__divider {
+        width: 100%;
+        height: 1px;
+        margin: 10px 0;
+        background: #d9d9d9;
+    }
+
+    &--compact {
+        .languageSwitcher__trigger {
+            width: auto;
+            min-height: 44px;
+            padding: 10px 8px;
+        }
+
+        .languageSwitcher__currentLabel {
+            display: none;
+        }
+
+        .languageSwitcher__dropdown {
+            width: 120px;
+            padding: 12px 10px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__trigger {
+            width: auto;
+            min-height: 44px;
+            padding: 10px 8px;
+        }
+
+        &__currentLabel {
+            display: none;
+        }
+
+        &__dropdown {
+            width: 120px;
+            padding: 12px 10px;
+        }
+    }
+}
+
+@keyframes dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "title": "Certificates",
+    "home": "Home",
+    "orderTitle": "Certificate request",
+    "orderFormTitle": "Request a certificate",
+    "userTypeSelectLabel": "User type",
+
+    "loading": "Loading certificates...",
+    "loadError": "Could not load certificates",
+    "ownerLoading": "Loading data...",
+    "ownerLoadError": "Could not load user data",
+    "certificatesLoading": "Loading requested certificates...",
+    "certificatesLoadError": "Could not load requested certificates",
+    "certificatesEmpty": "No requested certificates found",
+
+    "choose": "Choose",
+    "certificateType": "Certificate type",
+    "receiveType": "Receive type",
+    "orderButton": "Request",
+    "orderSuccess": "Certificate requested successfully",
+    "orderError": "Could not request certificate",
+    "alreadyInProgress": "This certificate type is already in progress. You cannot request a new one.",
+    "downloadError": "Could not download file",
+
+    "signature": "Signature",
+    "certificateFile": "Certificate",
+    "certificateFrom": "Certificate from {date}",
+    "certificateTypeValue": "Certificate type: {value}",
+    "receiveTypeValue": "Receive type: {value}",
+
+    "educationLevel": "Education level",
+    "educationStatus": "Status",
+    "educationLevelValue": "Education level: {value}",
+    "educationStatusValue": "Status: {value}",
+    "faculty": "Faculty",
+    "educationDirection": "Direction",
+    "group": "Group",
+
+    "post": "Position",
+    "rate": "Rate",
+    "workplace": "Workplace",
+    "postType": "Position type",
+    "employmentType": "Employment type",
+
+    "userTypes": {
+        "Student": "Student",
+        "Employee": "Employee"
+    },
+    "certificateTypes": {
+        "ForPlaceWhereNeeded": "for place where needed",
+        "PensionForKazakhstan": "for Kazakhstan pension fund"
+    },
+    "receiveTypes": {
+        "Electronic": "Electronic",
+        "Paper": "Paper"
+    },
+    "statuses": {
+        "ordered": "Ordered",
+        "inProcess": "In progress",
+        "finished": "Ready",
+        "created": "Created"
+    },
+    "employmentTypes": {
+        "MainPlace": "Main place of work",
+        "PartTime": "Part-time",
+        "InnerPartTime": "Part-time",
+        "Freelance": "Freelance"
+    },
+    "certificateStaffTypes": {
+        "ForPlaceOfWork": "Employment certificate",
+        "ForExperience": "Work experience certificate",
+        "ForVisa": "Visa certificate",
+        "ForWorkBookCopy": "Work book copy"
+    },
+    "certificateFormedAtValue": "Certificate generation date and time: {value}",
+    "showMore": "Show more"
+}

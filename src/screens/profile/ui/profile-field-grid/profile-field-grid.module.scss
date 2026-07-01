@@ -1,0 +1,46 @@
+@use '@/styles/mixins' as mixins;
+
+.profileFieldGrid {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 64px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgb(58 58 58 / 16%);
+
+        &--single {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__item {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    &__label {
+        @include mixins.p2;
+
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    &__value {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    @media (max-width: 750px) {
+        &__row {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+    }
+}

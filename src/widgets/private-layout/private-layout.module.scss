@@ -1,0 +1,137 @@
+@use '@/styles/mixins' as mixins;
+
+.privateLayout {
+    --z-index-sidebar: 30;
+    --private-layout-padding-x: 32px;
+    --private-layout-padding-y: 32px;
+    --private-layout-content-max-width: 1600px;
+    --sidebar-width-collapsed: 120px;
+    --sidebar-width-expanded: 280px;
+    --private-layout-sidebar-width: var(--sidebar-width-collapsed);
+    --private-layout-content-edge: max(
+        var(--private-layout-padding-x),
+        calc((100% - var(--private-layout-content-max-width)) / 2 + var(--private-layout-padding-x))
+    );
+
+    display: flex;
+    min-height: 100vh;
+    background: var(--color-background);
+
+    &__body {
+        position: relative;
+        z-index: 0;
+        flex: 1;
+        min-width: 0;
+        margin-left: var(--private-layout-sidebar-width);
+        padding: var(--private-layout-padding-y) var(--private-layout-padding-x);
+        transition: margin-left var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__language {
+        position: absolute;
+        top: var(--private-layout-padding-y);
+        right: var(--private-layout-content-edge);
+        z-index: var(--z-index-dropdown);
+        display: flex;
+        justify-content: flex-end;
+        transform: translateX(8px);
+    }
+
+    &__content {
+        min-width: 0;
+    }
+
+    &__sidebarButton {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: var(--private-layout-padding-y);
+        left: var(--private-layout-content-edge);
+        z-index: var(--z-index-sidebar);
+        display: none;
+        align-items: center;
+        justify-content: flex-start;
+        width: 32px;
+        height: 44px;
+        padding: 0;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+
+        &:hover {
+            .privateLayout__sidebarButtonIcon {
+                background: var(--color-primary-hover);
+            }
+        }
+
+        &:active {
+            .privateLayout__sidebarButtonIcon {
+                background: var(--color-primary-active);
+            }
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__sidebarButtonIcon {
+        width: 24px;
+        height: 24px;
+        background: var(--color-text-primary);
+        mask-image: url('/icons/sidebar/menu.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition: background-color var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__sidebarOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--z-index-sidebar) - 1);
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: none;
+        background: rgb(0 0 0 / 35%);
+        cursor: pointer;
+        animation: private-layout-overlay-enter var(--transition-duration-base)
+            var(--transition-timing-base);
+    }
+
+    &--sidebarExpanded {
+        --private-layout-sidebar-width: var(--sidebar-width-expanded);
+    }
+
+    @media (max-width: 1200px) {
+        &__sidebarOverlay {
+            display: block;
+        }
+
+        &__sidebarButton {
+            display: flex;
+        }
+
+        &__body {
+            margin-left: 0;
+        }
+    }
+
+    @media (max-width: 375px) {
+        --private-layout-padding-x: 16px;
+        --private-layout-padding-y: 24px;
+    }
+}
+
+@keyframes private-layout-overlay-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

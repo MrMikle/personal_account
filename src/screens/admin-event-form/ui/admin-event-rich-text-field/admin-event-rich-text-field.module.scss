@@ -1,0 +1,302 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventRichTextField {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+
+    &__label {
+        @include mixins.h4;
+
+        color: var(--color-text-primary);
+    }
+
+    &__control {
+        @include mixins.smooth-transition;
+
+        overflow: hidden;
+        border: var(--input-border-width) solid var(--color-border-default);
+        border-radius: var(--input-radius);
+        background: transparent;
+    }
+
+    &__toolbar {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 4px 12px;
+        gap: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        background: #c9c9c9;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__toolbarGroup {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 7px;
+
+        &--separated {
+            position: relative;
+            padding-left: 11px;
+
+            &::before {
+                position: absolute;
+                top: 4px;
+                bottom: 4px;
+                left: 0;
+                width: 1px;
+                background: rgb(255 255 255 / 42%);
+                content: '';
+            }
+        }
+    }
+
+    &__formatIcon {
+        display: block;
+        flex: 0 0 auto;
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask-image: url('/icons/editor/format-block.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__blockSelect {
+        @include mixins.smooth-transition;
+        @include mixins.p2;
+
+        flex: 0 0 auto;
+        width: 112px;
+        height: 32px;
+        padding: 0 28px 0 10px;
+        border: none;
+        border-radius: 4px;
+        outline: none;
+        appearance: none;
+        background-color: var(--color-surface);
+        background-image:
+            linear-gradient(45deg, transparent 50%, currentColor 50%),
+            linear-gradient(135deg, currentColor 50%, transparent 50%);
+        background-position:
+            calc(100% - 14px) 13px,
+            calc(100% - 9px) 13px;
+        background-repeat: no-repeat;
+        background-size: 5px 5px;
+        color: var(--color-text-primary);
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+        }
+    }
+
+    &__toolbarButton {
+        @include mixins.smooth-transition;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background: rgb(255 255 255 / 34%);
+        }
+
+        &:active:not(:disabled),
+        &--active {
+            background: rgb(255 255 255 / 50%);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+        }
+    }
+
+    &__toolbarIcon {
+        display: block;
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__toolbarButton--bold &__toolbarIcon {
+        mask-image: url('/icons/editor/bold.svg');
+    }
+
+    &__toolbarButton--italic &__toolbarIcon {
+        width: 22px;
+        height: 22px;
+        mask-image: url('/icons/editor/italic.svg');
+    }
+
+    &__toolbarButton--underline &__toolbarIcon {
+        mask-image: url('/icons/editor/underline.svg');
+    }
+
+    &__toolbarButton--strike &__toolbarIcon {
+        width: 22px;
+        height: 22px;
+        mask-image: url('/icons/editor/strikethrough.svg');
+    }
+
+    &__toolbarButton--unorderedList &__toolbarIcon {
+        mask-image: url('/icons/editor/unordered-list.svg');
+    }
+
+    &__toolbarButton--orderedList &__toolbarIcon {
+        mask-image: url('/icons/editor/ordered-list.svg');
+    }
+
+    &__toolbarButton--link &__toolbarIcon {
+        mask-image: url('/icons/editor/link.svg');
+    }
+
+    &__toolbarButton--removeFormat &__toolbarIcon {
+        width: 22px;
+        height: 22px;
+        mask-image: url('/icons/editor/clear-format.svg');
+    }
+
+    &__editor {
+        @include mixins.p1;
+
+        width: 100%;
+        min-height: 72px;
+        padding: 12px;
+        outline: none;
+        color: var(--color-text-primary);
+
+        p,
+        h3,
+        h4,
+        blockquote,
+        ul,
+        ol {
+            margin-top: 0;
+        }
+
+        p,
+        h3,
+        h4,
+        blockquote,
+        ul,
+        ol {
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        h3 {
+            @include mixins.h3;
+        }
+
+        h4 {
+            @include mixins.h4;
+        }
+
+        ul,
+        ol {
+            padding-left: 24px;
+            list-style-position: outside;
+        }
+
+        ul {
+            list-style-type: disc;
+        }
+
+        ol {
+            list-style-type: decimal;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+
+        blockquote {
+            padding-left: 12px;
+            border-left: 2px solid var(--color-divider);
+        }
+
+        a {
+            @include mixins.smooth-transition;
+
+            color: var(--color-primary);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--color-primary-hover);
+            }
+
+            &:active {
+                color: var(--color-primary-active);
+            }
+        }
+    }
+
+    &__supportingText {
+        @include mixins.p2;
+
+        margin: 0;
+        padding-left: var(--input-padding-x);
+        color: var(--color-error);
+    }
+
+    &:hover:not(&--disabled):not(&--error),
+    &:focus-within:not(&--disabled):not(&--error) {
+        .adminEventRichTextField__control {
+            border-color: var(--color-border-strong);
+        }
+    }
+
+    &--error {
+        .adminEventRichTextField__control {
+            border-color: var(--color-error);
+        }
+    }
+
+    &--disabled {
+        @include mixins.disabled-state;
+
+        opacity: 0.4;
+    }
+
+    @media (max-width: 600px) {
+        &__toolbar {
+            flex-wrap: wrap;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__editor {
+            min-height: 96px;
+        }
+    }
+}

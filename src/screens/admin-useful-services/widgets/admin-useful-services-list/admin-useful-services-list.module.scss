@@ -1,0 +1,17 @@
+.adminUsefulServicesList {
+    display: grid;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 32px;
+    overflow: hidden;
+    border-radius: var(--radius-base);
+    background: var(--color-surface);
+
+    @media (max-width: 600px) {
+        padding-inline: 24px;
+    }
+
+    @media (max-width: 375px) {
+        padding: 16px;
+    }
+}

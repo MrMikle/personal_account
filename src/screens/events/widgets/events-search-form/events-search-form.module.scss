@@ -1,0 +1,63 @@
+@use '@/styles/mixins' as mixins;
+
+.eventsSearchForm {
+    --text-field-background: var(--color-surface);
+
+    display: grid;
+    gap: 16px;
+    padding: 32px;
+    border-radius: var(--radius-base);
+    background: var(--color-surface);
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        align-items: start;
+        gap: 24px 8px;
+    }
+
+    &__nameField {
+        grid-column: 1;
+    }
+
+    &__button {
+        grid-column: 2;
+        min-height: var(--input-height);
+        height: 100%;
+    }
+
+    &__dateField {
+        grid-column: 1;
+        width: 383px;
+        min-width: 383px;
+    }
+
+    @media (max-width: 600px) {
+        &__form {
+            grid-template-columns: 1fr;
+        }
+
+        &__nameField,
+        &__button,
+        &__dateField {
+            grid-column: 1;
+            width: 100%;
+            max-width: none;
+        }
+
+        &__dateField {
+            min-width: 0;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 24px;
+    }
+}

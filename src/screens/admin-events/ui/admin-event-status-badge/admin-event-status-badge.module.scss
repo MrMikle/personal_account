@@ -1,0 +1,31 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventStatusBadge {
+    @include mixins.p1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 30px;
+    padding: 5px 12px;
+    border-radius: var(--radius-base);
+    color: var(--color-text-inverse);
+    white-space: nowrap;
+
+    &--active {
+        background: var(--color-event-status-active);
+    }
+
+    &--finished {
+        background: var(--color-event-status-finished);
+    }
+
+    &--archive {
+        background: var(--color-event-status-archive);
+    }
+
+    &--draft {
+        background: var(--color-event-status-draft);
+    }
+}

@@ -1,0 +1,114 @@
+:root {
+    // colors
+    --color-primary: #375fff;
+    --color-primary-hover: #002fea;
+    --color-primary-active: #204cff;
+    --color-primary-disabled: #97a9f1;
+
+    // text colors
+    --color-text-primary: #3a3a3a;
+    --color-text-secondary: #49454f;
+    --color-text-label: #9d9d9d;
+    --color-text-inverse: #ffffff;
+    --color-text-muted: #666666;
+
+    // state colors
+    --color-error: #eb5757;
+    --color-success: #46b34a;
+
+    // border colors
+    --color-border-default: #3a3a3a80;
+    --color-border-strong: #3a3a3a;
+
+    // surface colors
+    --color-background: #efefef;
+    --color-surface: #f9f9f9;
+    --color-surface-elevated: #ffffff;
+
+    // event status badge colors
+    --color-event-status-active: #a0d000;
+    --color-event-status-archive: #3a3a3a;
+    --color-event-status-finished: #46b34a;
+    --color-event-status-draft: #9c9c9c;
+
+    // radius
+    --radius-base: 8px;
+
+    // button
+    --button-height-md: 49px;
+    --button-radius: var(--radius-base);
+    --button-padding-x: 40px;
+    --button-padding-y: 15px;
+    --button-gap: 10px;
+    --button-border-width: 1px;
+
+    // input
+    --input-height: 56px;
+    --input-radius: var(--radius-base);
+    --input-padding-x: 16px;
+    --input-padding-y: 8px;
+    --input-gap: 10px;
+    --input-border-width: 1px;
+
+    // Switch
+    --switch-width: 45px;
+    --switch-height: 23px;
+    --switch-padding-x: 4px;
+    --switch-padding-y: 2px;
+    --switch-radius: 100px;
+    --switch-thumb-size: 17px;
+    --switch-thumb-color: var(--color-surface);
+
+    --switch-background-on: var(--color-primary);
+    --switch-background-off: #b5b5b5;
+    --switch-background-on-disabled: #e7ebff;
+    --switch-background-off-disabled: #dcdcdc;
+
+    --transition-duration-base: 0.2s;
+    --transition-timing-base: linear;
+
+    // Switch state layer
+    --switch-state-layer-size: 31px;
+    --switch-state-layer-on-hover: #375fff14;
+    --switch-state-layer-on-pressed: #375fff1f;
+    --switch-state-layer-off-hover: #3a3a3a14;
+    --switch-state-layer-off-pressed: #3a3a3a1f;
+
+    // divider
+    --color-divider: #d9d9d9;
+
+    // z-index
+    --z-index-dropdown: 20;
+    --z-index-modal: 9999;
+
+    // Typography
+    --font-family-base: var(--font-raleway), Arial, sans-serif;
+    --font-family-secondary: var(--font-roboto), Arial, sans-serif;
+
+    --font-size-h1: 40px;
+    --font-size-h2: 32px;
+    --font-size-h3: 20px;
+    --font-size-h4: 16px;
+    --font-size-p1: 16px;
+    --font-size-p2: 14px;
+    --font-size-button: 16px;
+
+    --font-size-mobile-h1: 26px;
+    --font-size-mobile-h2: 20px;
+    --font-size-mobile-h3: 16px;
+    --font-size-mobile-h4: 14px;
+    --font-size-mobile-p1: 14px;
+    --font-size-mobile-p2: 12px;
+    --font-size-mobile-button: 14px;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+
+    --line-height-tight: 100%;
+    --line-height-base: 120%;
+    --line-height-loose: 130%;
+
+    --letter-spacing-default: 0;
+    --letter-spacing-button: 0.03em;
+}

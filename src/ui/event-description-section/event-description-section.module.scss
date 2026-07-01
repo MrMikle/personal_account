@@ -1,0 +1,202 @@
+@use '@/styles/mixins' as mixins;
+
+.eventDescriptionSection {
+    &__descriptionSection {
+        display: grid;
+        gap: 16px;
+    }
+
+    &__descriptionHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            .eventDescriptionSection__descriptionChevron {
+                background: var(--color-primary-hover);
+            }
+        }
+
+        &:active {
+            .eventDescriptionSection__descriptionChevron {
+                background: var(--color-primary-active);
+            }
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__descriptionTitle {
+        @include mixins.h4;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__descriptionChevron {
+        flex-shrink: 0;
+        width: 14px;
+        height: 10px;
+        background: var(--color-text-primary);
+        mask-image: url('/icons/chevrons/chevron-black-up.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transform: rotate(180deg);
+        transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    &__descriptionChevron--open {
+        transform: rotate(0deg);
+    }
+
+    &__descriptionContent {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+            grid-template-rows 0.2s ease,
+            opacity 0.2s ease;
+    }
+
+    &__descriptionContent--open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    &__descriptionContentInner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    &__description {
+        @include mixins.p1;
+
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        color: var(--color-text-primary);
+        white-space: pre-line;
+
+        p,
+        blockquote,
+        ul,
+        ol {
+            margin: 0;
+        }
+
+        blockquote {
+            padding-left: 12px;
+            border-left: 2px solid var(--color-divider);
+        }
+
+        a {
+            @include mixins.smooth-transition;
+
+            width: fit-content;
+            color: var(--color-primary);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--color-primary-hover);
+            }
+
+            &:active {
+                color: var(--color-primary-active);
+            }
+
+            &:focus-visible {
+                @include mixins.focus-ring;
+            }
+        }
+
+        ul,
+        ol {
+            padding-left: 24px;
+            list-style-position: outside;
+        }
+
+        ul {
+            list-style-type: disc;
+        }
+
+        ol {
+            list-style-type: decimal;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+    }
+
+    &__picture {
+        --event-details-picture-ratio: 1024 / 280;
+
+        position: relative;
+        width: 100%;
+        aspect-ratio: var(--event-details-picture-ratio);
+        overflow: hidden;
+        border-radius: var(--radius-base);
+        background: var(--color-background);
+    }
+
+    &__pictureImage {
+        object-fit: cover;
+    }
+
+    &__picturePlaceholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-background);
+
+        &::before {
+            width: 52px;
+            height: 52px;
+            background: var(--color-text-primary);
+            content: '';
+            mask-image: url('/icons/common/picture-placeholder.svg');
+            mask-position: center;
+            mask-repeat: no-repeat;
+            mask-size: contain;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        &__picture {
+            --event-details-picture-ratio: 1024 / 320;
+        }
+    }
+
+    @media (max-width: 900px) {
+        &__picture {
+            --event-details-picture-ratio: 760 / 300;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__picture {
+            --event-details-picture-ratio: 488 / 260;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__picture {
+            --event-details-picture-ratio: 311 / 220;
+        }
+    }
+}

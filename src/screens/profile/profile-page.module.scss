@@ -1,0 +1,79 @@
+@use '@/styles/mixins' as mixins;
+
+.profilePage {
+    display: grid;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 65px;
+    color: var(--color-text-primary);
+
+    &__title {
+        @include mixins.h1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    &__main {
+        display: grid;
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 24px;
+    }
+
+    &__fullName {
+        @include mixins.h2;
+
+        margin: 0;
+        color: var(--color-text-primary);
+
+        &--mobile {
+            display: none;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        padding-top: 64px;
+    }
+
+    @media (max-width: 900px) {
+        gap: 32px;
+
+        &__fullName {
+            &--desktop {
+                display: none;
+            }
+
+            &--mobile {
+                display: block;
+            }
+        }
+
+        &__layout {
+            margin-top: -11px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        gap: 40px;
+
+        &__layout {
+            flex-direction: column;
+        }
+
+        &__main {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding-top: 72px;
+    }
+}

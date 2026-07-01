@@ -1,0 +1,119 @@
+@use '@/styles/mixins' as mixins;
+
+.certificatesPage {
+    display: grid;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 20px;
+    color: var(--color-text-primary);
+
+    &__header {
+        display: grid;
+        gap: 24px;
+        margin-bottom: 4px;
+    }
+
+    &__title {
+        @include mixins.h1;
+
+        margin: 0;
+    }
+
+    &__breadcrumbs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__breadcrumbLink,
+    &__breadcrumbCurrent,
+    &__breadcrumbSeparator {
+        @include mixins.p2;
+    }
+
+    &__breadcrumbLink {
+        @include mixins.smooth-transition;
+
+        color: var(--color-text-primary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__breadcrumbCurrent {
+        color: var(--color-primary);
+    }
+
+    &__breadcrumbSeparator {
+        color: var(--color-text-primary);
+    }
+
+    &__subtitle {
+        @include mixins.h2;
+
+        margin: 0;
+    }
+
+    &__content {
+        display: grid;
+        gap: 20px;
+
+        &--withSwitcher {
+            grid-template-columns: 320px minmax(0, 1fr);
+            align-items: start;
+        }
+    }
+
+    &__card {
+        display: grid;
+        min-width: 0;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+    }
+
+    &__message,
+    &__cardMessage {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__cardMessage {
+        padding: 32px;
+    }
+
+    @media (max-width: 1200px) {
+        padding-top: 64px;
+
+        &__content--withSwitcher {
+            grid-template-columns: 280px minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        &__content--withSwitcher {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding-top: 72px;
+
+        &__header {
+            gap: 16px;
+        }
+    }
+}

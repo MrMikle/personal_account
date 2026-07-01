@@ -1,0 +1,138 @@
+@use '@/styles/mixins' as mixins;
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    gap: var(--input-gap);
+    color: var(--color-text-primary);
+    cursor: pointer;
+
+    &__input {
+        @include mixins.visually-hidden;
+
+        &:checked ~ .switch__track {
+            background: var(--switch-background-on);
+
+            .switch__thumb {
+                transform: translateX(
+                    calc(
+                        var(--switch-width) - var(--switch-thumb-size) - var(--switch-padding-x) * 2
+                    )
+                );
+            }
+        }
+
+        &:disabled ~ .switch__track {
+            background: var(--switch-background-off-disabled);
+        }
+
+        &:checked:disabled ~ .switch__track {
+            background: var(--switch-background-on-disabled);
+        }
+
+        &:focus-visible ~ .switch__track {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__track {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        width: var(--switch-width);
+        height: var(--switch-height);
+        padding: var(--switch-padding-y) var(--switch-padding-x);
+        background: var(--switch-background-off);
+        border-radius: var(--switch-radius);
+        transition:
+            background-color var(--transition-duration-base) var(--transition-timing-base),
+            box-shadow var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__thumb {
+        position: relative;
+        display: block;
+        flex-shrink: 0;
+        width: var(--switch-thumb-size);
+        height: var(--switch-thumb-size);
+        background: var(--switch-thumb-color);
+        border-radius: 50%;
+        transition: transform var(--transition-duration-base) var(--transition-timing-base);
+
+        &::before {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: var(--switch-state-layer-size);
+            height: var(--switch-state-layer-size);
+            content: '';
+            background: var(--switch-state-layer-off-hover);
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+            transition:
+                opacity var(--transition-duration-base) var(--transition-timing-base),
+                background-color var(--transition-duration-base) var(--transition-timing-base),
+                transform var(--transition-duration-base) var(--transition-timing-base);
+        }
+    }
+
+    &:not(&--disabled):hover {
+        .switch__thumb::before {
+            background: var(--switch-state-layer-off-hover);
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .switch__input:checked ~ .switch__track .switch__thumb::before {
+            background: var(--switch-state-layer-on-hover);
+        }
+    }
+
+    &:not(&--disabled):active {
+        .switch__thumb::before {
+            background: var(--switch-state-layer-off-pressed);
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .switch__input:checked ~ .switch__track .switch__thumb::before {
+            background: var(--switch-state-layer-on-pressed);
+        }
+    }
+
+    &__label {
+        color: var(--switch-label-color, var(--color-text-primary));
+        font-size: var(--switch-label-font-size, var(--font-size-p1));
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+    }
+
+    &--label-left {
+        flex-direction: row;
+    }
+
+    &--label-right {
+        flex-direction: row;
+    }
+
+    &--label-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    &--disabled {
+        @include mixins.disabled-state;
+
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 375px) {
+        &__label {
+            font-size: var(--switch-label-mobile-font-size, var(--font-size-mobile-p1));
+        }
+    }
+}

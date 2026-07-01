@@ -1,0 +1,57 @@
+{
+    "title": "Events",
+    "home": "Home",
+    "searchTitle": "Search",
+    "eventName": "Event name",
+    "eventDate": "Event date",
+    "eventDatePlaceholder": "DD.MM.YY",
+    "calendar": "Calendar",
+    "clearDate": "Clear date",
+    "submitSearch": "Search",
+    "eventDates": "Event date(s)",
+    "eventFormat": "Event format",
+    "finished": "Finished",
+    "formats": {
+        "Online": "Online",
+        "Offline": "Offline"
+    },
+    "loading": "Loading events...",
+    "loadError": "Could not load events",
+    "empty": "Events not found",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page",
+
+    "details": {
+        "address": "Address",
+        "description": "Description",
+        "link": "Link",
+        "loadError": "Could not load event",
+        "map": "Event map",
+        "registrationLastDate": "Registration deadline"
+    },
+    "registration": {
+        "additionalInfo": "Additional information",
+        "cancel": "Cancel",
+        "close": "Close registration dialog",
+        "closed": "Event registration is closed",
+        "closedShort": "Registration closed",
+        "email": "Email",
+        "error": "Could not register for the event",
+        "name": "Full name",
+        "participating": "Participating",
+        "phone": "Phone",
+        "register": "I will participate",
+        "save": "Save",
+        "success": "You have registered for the event",
+        "title": "Event registration",
+        "validation": {
+            "additionalInfoRequired": "Enter additional information",
+            "emailRequired": "Enter email",
+            "invalidEmail": "Enter a valid email",
+            "invalidPhone": "Enter phone in +7 (___) ___-__-__ format",
+            "nameRequired": "Enter full name",
+            "phoneRequired": "Enter phone"
+        }
+    }
+}

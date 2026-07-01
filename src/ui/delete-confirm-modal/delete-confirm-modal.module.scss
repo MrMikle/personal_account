@@ -1,0 +1,162 @@
+@use '@/styles/mixins' as mixins;
+
+.deleteConfirmModal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: delete-confirm-modal-root-in 0.2s ease both;
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        border: none;
+        background: rgb(0 0 0 / 35%);
+        cursor: pointer;
+        animation: delete-confirm-modal-overlay-in 0.2s ease both;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: min(100%, 520px);
+        padding: 52px 40px 40px;
+        gap: 20px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        box-shadow: 0 20px 60px rgb(0 0 0 / 14%);
+        animation: delete-confirm-modal-dialog-in 0.22s ease both;
+    }
+
+    &__close {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: 24px;
+        right: 40px;
+        width: 15px;
+        height: 15px;
+        padding: 0;
+        border: none;
+        background: var(--color-text-primary);
+        cursor: pointer;
+        mask-image: url('/icons/common/close.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &:hover:not(:disabled) {
+            background: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            background: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.4;
+        }
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0;
+        text-align: center;
+    }
+
+    &__description,
+    &__itemName {
+        @include mixins.p1;
+
+        margin: 0;
+        text-align: center;
+    }
+
+    &__description {
+        color: var(--color-text-primary);
+    }
+
+    &__itemName {
+        font-weight: var(--font-weight-semibold);
+        overflow-wrap: anywhere;
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+        overflow-y: auto;
+
+        &__dialog {
+            padding-inline: 24px;
+        }
+
+        &__close {
+            right: 24px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 16px;
+
+        &__dialog {
+            padding: 52px 24px 24px;
+        }
+
+        &__actions {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+@keyframes delete-confirm-modal-root-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes delete-confirm-modal-overlay-in {
+    from {
+        background: rgb(0 0 0 / 0%);
+    }
+
+    to {
+        background: rgb(0 0 0 / 35%);
+    }
+}
+
+@keyframes delete-confirm-modal-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

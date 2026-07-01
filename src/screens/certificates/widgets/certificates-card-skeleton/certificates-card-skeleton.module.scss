@@ -1,0 +1,167 @@
+.certificatesCardSkeleton {
+    display: grid;
+
+    &__tabs {
+        display: flex;
+        gap: 16px;
+        min-width: 0;
+        padding-left: 32px;
+        border-bottom: 1px solid rgb(58 58 58 / 8%);
+        overflow: hidden;
+    }
+
+    &__tab {
+        display: grid;
+        align-content: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        width: max-content;
+        max-width: 420px;
+        padding: 24px 0;
+    }
+
+    &__details {
+        display: grid;
+        padding: 24px 32px 8px;
+    }
+
+    &__detailsRow {
+        display: grid;
+        border-bottom: 1px solid rgb(58 58 58 / 8%);
+
+        &:nth-child(1),
+        &:nth-child(3) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &:nth-child(2) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__field {
+        display: grid;
+        align-content: start;
+        gap: 8px;
+        min-width: 0;
+        padding: 16px 0;
+    }
+
+    &__form {
+        display: grid;
+        gap: 16px;
+        padding: 24px 32px 16px;
+    }
+
+    &__formRow {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(140px, 0.45fr);
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    &__list {
+        padding: 0 32px 32px;
+    }
+
+    &__tabTitle,
+    &__tabMeta,
+    &__fieldLabel,
+    &__fieldValue,
+    &__fieldValueWide,
+    &__formTitle,
+    &__select,
+    &__button {
+        background: linear-gradient(90deg, #e4e4e4 0%, #f3f3f3 50%, #e4e4e4 100%);
+        background-size: 200% 100%;
+        animation: certificates-card-skeleton-loading 1.2s ease-in-out infinite;
+    }
+
+    &__tabTitle {
+        width: 220px;
+        height: 24px;
+        border-radius: 6px;
+    }
+
+    &__tabMeta {
+        width: 170px;
+        height: 18px;
+        border-radius: 4px;
+    }
+
+    &__fieldLabel {
+        width: 140px;
+        height: 17px;
+        border-radius: 4px;
+    }
+
+    &__fieldValue {
+        width: min(260px, 80%);
+        height: 19px;
+        border-radius: 4px;
+    }
+
+    &__fieldValueWide {
+        width: min(520px, 90%);
+        height: 19px;
+        border-radius: 4px;
+    }
+
+    &__formTitle {
+        width: 190px;
+        height: 24px;
+        border-radius: 6px;
+    }
+
+    &__select,
+    &__button {
+        height: var(--input-height);
+        border-radius: var(--input-radius);
+    }
+
+    @media (max-width: 900px) {
+        &__tabs {
+            padding-left: 20px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        &__formRow {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__tabs {
+            padding-left: 16px;
+        }
+
+        &__tab {
+            padding-block: 20px;
+        }
+
+        &__details,
+        &__form,
+        &__list {
+            padding-inline: 24px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__details,
+        &__form,
+        &__list {
+            padding-inline: 20px;
+        }
+    }
+}
+
+@keyframes certificates-card-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}

@@ -1,0 +1,11 @@
+.profileSummaryColumn {
+    display: grid;
+    flex: 0 1 clamp(250px, 31vw, 493px);
+    width: clamp(250px, 31vw, 493px);
+    gap: 24px;
+
+    @media (max-width: 600px) {
+        flex-basis: auto;
+        width: 100%;
+    }
+}

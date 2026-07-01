@@ -1,0 +1,79 @@
+@use '@/styles/mixins' as mixins;
+
+.certificateUserTypeSwitcher {
+    display: grid;
+    padding: 20px 32px;
+    border-radius: var(--radius-base);
+    background: var(--color-surface);
+
+    &__desktopList {
+        display: grid;
+    }
+
+    &__button {
+        @include mixins.p1;
+        @include mixins.smooth-transition;
+
+        position: relative;
+        min-height: 40px;
+        padding: 0 0 0 24px;
+        border: none;
+        border-bottom: 1px solid var(--color-divider);
+        background: transparent;
+        color: var(--color-text-primary);
+        text-align: left;
+        cursor: pointer;
+
+        &::before {
+            @include mixins.smooth-transition;
+
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 2px;
+            background: transparent;
+            content: '';
+        }
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &--active {
+            color: var(--color-primary);
+
+            &::before {
+                background: var(--color-primary);
+            }
+        }
+    }
+
+    &__mobileSelect {
+        --text-field-background: var(--color-background);
+
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+
+        &__desktopList {
+            display: none;
+        }
+
+        &__mobileSelect {
+            display: block;
+        }
+    }
+}

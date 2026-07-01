@@ -1,0 +1,124 @@
+@use '@/styles/mixins' as mixins;
+
+.textField {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--input-gap);
+    color: var(--color-text-primary);
+
+    &__control {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: var(--input-height);
+        background: transparent;
+        border: var(--input-border-width) solid var(--color-border-default);
+        border-radius: var(--input-radius);
+    }
+
+    &__label {
+        position: absolute;
+        top: 0;
+        left: var(--input-padding-x);
+        z-index: 1;
+        padding: 0 4px;
+        background: var(--text-field-background, var(--color-background));
+        color: var(--color-text-label);
+        font-size: var(--font-size-p2);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    &__input {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        padding: var(--input-padding-y) var(--input-padding-x);
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: var(--font-size-p1);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+
+        &::placeholder {
+            color: var(--color-text-primary);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__supportingText {
+        padding-left: var(--input-padding-x);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-p2);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+    }
+
+    &__control,
+    &__label,
+    &__supportingText {
+        @include mixins.smooth-transition;
+    }
+
+    &:not(&--disabled):not(&--error) {
+        &:hover,
+        &:focus-within {
+            .textField__control {
+                border-color: var(--color-border-strong);
+            }
+
+            .textField__label,
+            .textField__supportingText {
+                color: var(--color-text-secondary);
+            }
+        }
+    }
+
+    &--error {
+        .textField__control {
+            border-color: var(--color-error);
+        }
+
+        .textField__label,
+        .textField__input,
+        .textField__supportingText {
+            color: var(--color-error);
+        }
+
+        .textField__input::placeholder {
+            color: var(--color-error);
+        }
+    }
+
+    &--disabled {
+        @include mixins.disabled-state;
+
+        opacity: 0.4;
+
+        .textField__control {
+            border-color: var(--color-border-strong);
+        }
+    }
+
+    &--full-width {
+        width: 100%;
+    }
+
+    @media (max-width: 375px) {
+        &__input {
+            font-size: var(--font-size-mobile-p1);
+        }
+
+        &__label,
+        &__supportingText {
+            font-size: var(--font-size-mobile-p2);
+        }
+    }
+}

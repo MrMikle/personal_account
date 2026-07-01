@@ -1,0 +1,16 @@
+{
+    "mainMenu": "Основное меню",
+    "profile": "Профиль",
+    "admin": "Администрирование",
+    "certificates": "Справки",
+    "usefulServices": "Полезные сервисы",
+    "events": "Мероприятия",
+    "showProfileActions": "Показать действия профиля",
+    "hideProfileActions": "Скрыть действия профиля",
+    "logout": "Выйти из аккаунта",
+    "expand": "Развернуть меню",
+    "collapse": "Свернуть меню",
+    "openMenu": "Открыть меню",
+    "logoutSuccess": "Вы вышли из аккаунта",
+    "logoutFailed": "Не удалось выполнить выход"
+}

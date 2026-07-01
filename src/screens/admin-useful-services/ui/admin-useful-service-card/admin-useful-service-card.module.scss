@@ -1,0 +1,293 @@
+@use '@/styles/mixins' as mixins;
+
+.adminUsefulServiceCard {
+    display: grid;
+    grid-template-columns: clamp(180px, 19vw, 260px) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 24px;
+    min-width: 0;
+    padding: 12px;
+    border-bottom: 1px solid var(--color-divider);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &__logo {
+        position: relative;
+        display: flex;
+        align-items: center;
+        align-self: center;
+        justify-content: center;
+        width: min(240px, 100%);
+        min-width: 0;
+        height: 120px;
+    }
+
+    &__logoImage {
+        object-fit: contain;
+    }
+
+    &__logoPlaceholder {
+        width: 72px;
+        height: 72px;
+        background: var(--color-text-primary);
+        mask-image: url('/icons/common/picture-placeholder.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__content {
+        display: grid;
+        min-width: 0;
+        gap: 0;
+        align-self: start;
+    }
+
+    &__title {
+        @include mixins.h4;
+
+        margin: 0 0 12px;
+        color: var(--color-text-primary);
+        transition: margin-bottom var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__summary {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        padding-bottom: 0;
+        transition: padding-bottom var(--transition-duration-base) var(--transition-timing-base);
+
+        &::after {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 1px;
+            background: var(--color-divider);
+            opacity: 0;
+            content: '';
+            transition: opacity var(--transition-duration-base) var(--transition-timing-base);
+        }
+    }
+
+    &:has(&__details--expanded) {
+        .adminUsefulServiceCard__summary {
+            padding-bottom: 16px;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+
+        .adminUsefulServiceCard__details {
+            margin-top: 12px;
+        }
+    }
+
+    &__details {
+        display: grid;
+        grid-template-rows: 0fr;
+        margin-top: 0;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition:
+            grid-template-rows var(--transition-duration-base) var(--transition-timing-base),
+            margin-top var(--transition-duration-base) var(--transition-timing-base),
+            opacity var(--transition-duration-base) var(--transition-timing-base),
+            transform var(--transition-duration-base) var(--transition-timing-base);
+
+        &--expanded {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    &__detailsInner {
+        display: grid;
+        gap: 12px;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    &__field {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    &__details .adminUsefulServiceCard__field {
+        border-bottom: 1px solid var(--color-divider);
+
+        &:first-child {
+            padding-bottom: 12px;
+        }
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    &__label {
+        @include mixins.p2;
+
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    &__value {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+        overflow-wrap: anywhere;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        align-self: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    &__actionButton,
+    &__toggle {
+        @include mixins.smooth-transition;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            color: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            color: var(--color-primary-active);
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__actionButton {
+        width: 24px;
+        height: 24px;
+    }
+
+    &__actionIcon {
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &--edit {
+            mask-image: url('/icons/admin/edit.svg');
+        }
+
+        &--delete {
+            mask-image: url('/icons/admin/delete.svg');
+        }
+    }
+
+    &__toggle {
+        justify-self: center;
+        width: 24px;
+        height: 24px;
+        margin-top: 12px;
+    }
+
+    &__toggleIcon {
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask-image: url('/icons/chevrons/chevron-black-down.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition: transform var(--transition-duration-base) var(--transition-timing-base);
+
+        &--expanded {
+            transform: rotate(180deg);
+        }
+    }
+
+    @media (max-width: 700px) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 16px;
+
+        &__logo {
+            grid-column: 1 / 2;
+            justify-content: flex-start;
+            width: min(240px, 100%);
+            height: 100px;
+        }
+
+        &__content {
+            grid-column: 1 / -1;
+        }
+
+        &__actions {
+            grid-column: 2 / 3;
+            grid-row: 1;
+            align-items: flex-start;
+            padding-top: 8px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__summary {
+            grid-template-columns: 1fr;
+            gap: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        &__summary .adminUsefulServiceCard__field {
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-divider);
+
+            &:not(:first-child) {
+                padding-top: 12px;
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+
+        &:has(&__details--expanded) {
+            .adminUsefulServiceCard__summary {
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+            .adminUsefulServiceCard__summary .adminUsefulServiceCard__field:last-child {
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--color-divider);
+            }
+        }
+
+        &__logo {
+            height: 88px;
+        }
+    }
+}

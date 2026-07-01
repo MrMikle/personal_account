@@ -1,0 +1,65 @@
+@use '@/styles/mixins' as mixins;
+
+.adminUsersSearch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: stretch;
+    gap: 20px;
+
+    &__field {
+        @include mixins.smooth-transition;
+
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        height: var(--input-height);
+        padding: 0 var(--input-padding-x);
+        gap: 12px;
+        border: var(--input-border-width) solid var(--color-border-default);
+        border-radius: var(--input-radius);
+        background: transparent;
+
+        &:hover,
+        &:focus-within {
+            border-color: var(--color-border-strong);
+        }
+    }
+
+    &__icon {
+        flex: 0 0 auto;
+        width: 18px;
+        height: 18px;
+        background: var(--color-primary);
+        mask-image: url('/icons/common/search.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__input {
+        @include mixins.p1;
+
+        width: 100%;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text-primary);
+
+        &::placeholder {
+            color: var(--color-text-label);
+        }
+
+        &::-webkit-search-cancel-button {
+            appearance: none;
+        }
+    }
+
+    &__button {
+        width: 100%;
+    }
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}

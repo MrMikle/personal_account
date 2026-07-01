@@ -1,0 +1,371 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventDetailsPage {
+    display: grid;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 24px;
+    color: var(--color-text-primary);
+
+    &__header {
+        display: grid;
+        gap: 24px;
+    }
+
+    &__title {
+        @include mixins.h1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__breadcrumbs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__breadcrumbLink,
+    &__breadcrumbCurrent,
+    &__breadcrumbSeparator {
+        @include mixins.p2;
+
+        margin: 0;
+    }
+
+    &__breadcrumbLink {
+        @include mixins.smooth-transition;
+
+        color: var(--color-text-primary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__breadcrumbCurrent {
+        color: var(--color-primary);
+    }
+
+    &__breadcrumbSeparator {
+        color: var(--color-text-primary);
+    }
+
+    &__topRow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 24px;
+    }
+
+    &__subtitle {
+        @include mixins.h2;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__actionsBlock {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 32px;
+        padding-top: 4px;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__actionButton {
+        @include mixins.smooth-transition;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            color: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            color: var(--color-primary-active);
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__actionIcon {
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &--edit {
+            mask-image: url('/icons/admin/edit.svg');
+        }
+
+        &--delete {
+            mask-image: url('/icons/admin/delete.svg');
+        }
+    }
+
+    &__card {
+        display: grid;
+        padding: 28px 32px;
+        gap: 12px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+    }
+
+    &__contentDivider {
+        width: 100%;
+        height: 1px;
+        background: var(--color-divider);
+    }
+
+    &__contentDivider + &__detailsInfo {
+        > .adminEventDetailsPage__mainInfo:first-child,
+        > .adminEventDetailsPage__offlineContentGrid:first-child {
+            .adminEventDetailsPage__infoRow:first-child,
+            .adminEventDetailsPage__infoRowSingle:first-child {
+                .adminEventDetailsPage__infoItem {
+                    padding-top: 0;
+                }
+            }
+        }
+    }
+
+    &__detailsInfo {
+        display: grid;
+    }
+
+    &__offlineContentGrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    &__map {
+        --event-map-height: 100%;
+
+        height: 100%;
+        padding: 0;
+    }
+
+    &__mainInfo {
+        display: grid;
+    }
+
+    &__infoRow,
+    &__infoRowSingle {
+        display: grid;
+        border-bottom: 1px solid var(--color-divider);
+    }
+
+    &__infoRow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    &__infoRowSingle {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__infoItem {
+        display: grid;
+        align-content: start;
+        min-width: 0;
+        padding: 12px 0;
+        gap: 8px;
+    }
+
+    &__label {
+        @include mixins.p2;
+
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    &__value,
+    &__valueLink,
+    &__htmlValue {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+        overflow-wrap: anywhere;
+    }
+
+    &__htmlValue {
+        display: grid;
+        gap: 8px;
+
+        p,
+        blockquote,
+        ul,
+        ol {
+            margin: 0;
+        }
+
+        blockquote {
+            padding-left: 12px;
+            border-left: 2px solid var(--color-divider);
+        }
+
+        a {
+            @include mixins.smooth-transition;
+
+            width: fit-content;
+            color: var(--color-primary);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--color-primary-hover);
+            }
+
+            &:active {
+                color: var(--color-primary-active);
+            }
+
+            &:focus-visible {
+                @include mixins.focus-ring;
+            }
+        }
+
+        ul,
+        ol {
+            padding-left: 24px;
+            list-style-position: outside;
+        }
+
+        ul {
+            list-style-type: disc;
+        }
+
+        ol {
+            list-style-type: decimal;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+    }
+
+    &__valueLink {
+        @include mixins.smooth-transition;
+
+        color: var(--color-primary);
+        width: fit-content;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__message {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    @media (max-width: 1200px) {
+        padding-top: 64px;
+
+        &__offlineContentGrid {
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        &__topRow {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__actionsBlock {
+            justify-content: space-between;
+        }
+    }
+
+    @media (max-width: 650px) {
+        &__card {
+            padding: 24px;
+        }
+
+        &__offlineContentGrid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+        }
+
+        &__map {
+            --event-map-height: 220px;
+
+            height: auto;
+        }
+    }
+
+    @media (max-width: 470px) {
+        &__title {
+            font-size: var(--font-size-mobile-h1);
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding-top: 72px;
+
+        &__header {
+            gap: 16px;
+        }
+
+        &__card {
+            padding: 20px;
+        }
+
+        &__infoRow {
+            gap: 16px;
+        }
+
+        &__map {
+            --event-map-height: 200px;
+        }
+    }
+}

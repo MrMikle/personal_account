@@ -1,0 +1,330 @@
+@use '@/styles/mixins' as mixins;
+
+.appSidebar {
+    --sidebar-avatar-nav-gap: 56px;
+    --sidebar-logout-button-size: 40px;
+    --sidebar-logout-icon-size: 16px;
+    --sidebar-width-collapsed: 120px;
+    --sidebar-width-expanded: 280px;
+    --sidebar-avatar-size: 64px;
+    --sidebar-toggle-size: 32px;
+    --sidebar-link-height: 48px;
+    --sidebar-icon-size: 24px;
+    --z-index-sidebar: 30;
+    --sidebar-active-background: #375fff1a;
+    --sidebar-link-border-width: 3px;
+    --sidebar-icon-box-size: 40px;
+    --sidebar-toggle-icon-offset-x: 1px;
+    --sidebar-toggle-icon-offset-y: 0;
+    --sidebar-link-collapsed-padding-left: calc(
+        (var(--sidebar-width-collapsed) - var(--sidebar-icon-box-size)) /
+            2 - var(--sidebar-link-border-width)
+    );
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-sidebar);
+    flex-shrink: 0;
+    width: var(--sidebar-width-collapsed);
+    height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 0;
+    overflow: visible;
+    background: var(--color-surface);
+    transition: width var(--transition-duration-base) var(--transition-timing-base);
+
+    &--expanded {
+        width: var(--sidebar-width-expanded);
+
+        .appSidebar__link {
+            padding-left: 32px;
+        }
+
+        .appSidebar__label {
+            max-width: 220px;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .appSidebar__toggleIcon {
+            transform: translate(
+                    calc(var(--sidebar-toggle-icon-offset-x) * -1),
+                    var(--sidebar-toggle-icon-offset-y)
+                )
+                rotate(180deg);
+        }
+    }
+
+    &__profile {
+        position: relative;
+        height: calc(var(--sidebar-avatar-size) + var(--sidebar-avatar-nav-gap));
+    }
+
+    &__avatarWrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+    }
+    &__avatar {
+        @include mixins.smooth-transition;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--sidebar-avatar-size);
+        height: var(--sidebar-avatar-size);
+        padding: 0;
+        overflow: hidden;
+        border: none;
+        border-radius: 50%;
+        background: var(--color-background);
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__avatarImage {
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    &__avatarSkeleton {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--color-background);
+    }
+
+    &__avatarFallback {
+        transition: color var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__toggle {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: calc((var(--sidebar-avatar-size) - var(--sidebar-toggle-size)) / 2);
+        right: calc(var(--sidebar-toggle-size) / -2);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--sidebar-toggle-size);
+        height: var(--sidebar-toggle-size);
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: var(--color-primary);
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-primary-hover);
+        }
+
+        &:active {
+            background: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__toggleIcon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(
+            var(--sidebar-toggle-icon-offset-x),
+            var(--sidebar-toggle-icon-offset-y)
+        );
+        transition: transform var(--transition-duration-base) var(--transition-timing-base);
+
+        img {
+            display: block;
+            width: 8px;
+            height: 12px;
+        }
+    }
+
+    &__logoutButton {
+        position: absolute;
+        top: calc(
+            var(--sidebar-avatar-size) +
+                (var(--sidebar-avatar-nav-gap) - var(--sidebar-logout-button-size)) / 2
+        );
+        left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--sidebar-logout-button-size);
+        height: var(--sidebar-logout-button-size);
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transform: translateX(-50%);
+        animation: logout-button-enter var(--transition-duration-base) var(--transition-timing-base);
+        transform-origin: center;
+
+        &:hover:not(:disabled),
+        &:active:not(:disabled) {
+            .appSidebar__logoutIcon {
+                background: var(--color-primary);
+            }
+        }
+
+        &:disabled {
+            cursor: progress;
+            opacity: 0.6;
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__logoutIcon {
+        width: var(--sidebar-logout-icon-size);
+        height: var(--sidebar-logout-icon-size);
+        background: var(--color-text-primary);
+        mask-image: url('/icons/sidebar/exit.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transform: translateX(2px);
+        transition:
+            background-color var(--transition-duration-base) var(--transition-timing-base),
+            transform var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__nav {
+        display: grid;
+    }
+
+    &__link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        height: var(--sidebar-link-height);
+        gap: 8px;
+        padding: 4px 0 4px var(--sidebar-link-collapsed-padding-left);
+        border-left: var(--sidebar-link-border-width) solid transparent;
+        color: var(--color-text-primary);
+        text-decoration: none;
+        transition:
+            padding-left var(--transition-duration-base) var(--transition-timing-base),
+            background-color var(--transition-duration-base) var(--transition-timing-base),
+            border-color var(--transition-duration-base) var(--transition-timing-base),
+            color var(--transition-duration-base) var(--transition-timing-base);
+
+        &:hover {
+            background: rgb(55 95 255 / 8%);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &--active {
+            border-left-color: var(--color-primary);
+            background: var(--sidebar-active-background);
+            color: var(--color-primary);
+
+            .appSidebar__icon {
+                background: var(--color-primary);
+            }
+        }
+    }
+
+    &__iconBox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: var(--sidebar-icon-box-size);
+        height: var(--sidebar-icon-box-size);
+    }
+
+    &__icon {
+        width: var(--sidebar-icon-size);
+        height: var(--sidebar-icon-size);
+        background: var(--color-text-primary);
+        mask-image: var(--sidebar-icon);
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition: background-color var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__label {
+        max-width: 0;
+        overflow: hidden;
+        color: var(--color-text-primary);
+        font-size: var(--font-size-p1);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition:
+            max-width var(--transition-duration-base) var(--transition-timing-base),
+            opacity var(--transition-duration-base) var(--transition-timing-base),
+            transform var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__link--active &__label {
+        color: var(--color-primary);
+    }
+
+    @media (max-width: 1200px) {
+        height: 100vh;
+        min-height: 100dvh;
+        transform: translateX(-100%);
+        box-shadow: 8px 0 24px rgb(0 0 0 / 8%);
+        transition:
+            transform var(--transition-duration-base) var(--transition-timing-base),
+            width var(--transition-duration-base) var(--transition-timing-base);
+
+        .appSidebar__toggle {
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &--expanded {
+            width: var(--sidebar-width-expanded);
+            transform: translateX(0);
+
+            .appSidebar__toggle {
+                visibility: visible;
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+
+        &--collapsed {
+            pointer-events: none;
+        }
+    }
+}
+
+@keyframes logout-button-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-6px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}

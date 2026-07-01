@@ -1,0 +1,31 @@
+.adminUserDetailsContent {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+
+    &__avatar {
+        display: grid;
+        flex: 0 1 clamp(250px, 31vw, 493px);
+        width: clamp(250px, 31vw, 493px);
+    }
+
+    &__main {
+        display: grid;
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 24px;
+    }
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+
+        &__avatar,
+        &__main {
+            width: 100%;
+        }
+
+        &__avatar {
+            flex-basis: auto;
+        }
+    }
+}

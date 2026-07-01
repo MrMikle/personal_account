@@ -1,0 +1,239 @@
+@use '@/styles/mixins' as mixins;
+
+.externalRegistrationModal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: external-registration-modal-root-in 0.2s ease both;
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        border: none;
+        background: rgb(0 0 0 / 35%);
+        cursor: pointer;
+        animation: external-registration-modal-overlay-in 0.2s ease both;
+    }
+
+    &__dialog {
+        --text-field-background: var(--color-surface);
+
+        position: relative;
+        z-index: 1;
+        width: min(100%, 550px);
+        padding: 52px 40px 40px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        animation: external-registration-modal-dialog-in 0.22s ease both;
+    }
+
+    &__close {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: 24px;
+        right: 40px;
+        width: 15px;
+        height: 15px;
+        padding: 0;
+        border: none;
+        background: var(--color-text-primary);
+        cursor: pointer;
+        mask-image: url('/icons/common/close.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0 0 24px;
+        text-align: center;
+    }
+
+    &__form {
+        display: grid;
+        gap: 16px;
+    }
+
+    &__textareaField {
+        display: inline-flex;
+        flex-direction: column;
+        gap: var(--input-gap);
+        color: var(--color-text-primary);
+
+        &:not(&--error) {
+            &:hover,
+            &:focus-within {
+                .externalRegistrationModal__textareaControl {
+                    border-color: var(--color-border-strong);
+                }
+
+                .externalRegistrationModal__textareaLabel,
+                .externalRegistrationModal__textareaSupportingText {
+                    color: var(--color-text-secondary);
+                }
+            }
+        }
+
+        &--error {
+            .externalRegistrationModal__textareaControl {
+                border-color: var(--color-error);
+            }
+
+            .externalRegistrationModal__textareaLabel,
+            .externalRegistrationModal__textarea,
+            .externalRegistrationModal__textareaSupportingText {
+                color: var(--color-error);
+            }
+
+            .externalRegistrationModal__textarea::placeholder {
+                color: var(--color-error);
+            }
+        }
+    }
+
+    &__textareaControl {
+        @include mixins.smooth-transition;
+
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        min-height: 80px;
+        border: var(--input-border-width) solid var(--color-border-default);
+        border-radius: var(--input-radius);
+        background: transparent;
+    }
+
+    &__textareaLabel {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: 0;
+        left: var(--input-padding-x);
+        z-index: 1;
+        padding: 0 4px;
+        background: var(--text-field-background, var(--color-background));
+        color: var(--color-text-label);
+        font-size: var(--font-size-p2);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    &__textarea {
+        width: 100%;
+        min-width: 0;
+        min-height: 80px;
+        padding: var(--input-padding-y) var(--input-padding-x);
+        resize: vertical;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: var(--font-size-p1);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+
+        &::placeholder {
+            color: var(--color-text-primary);
+        }
+    }
+
+    &__textareaSupportingText {
+        @include mixins.smooth-transition;
+
+        padding-left: var(--input-padding-x);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-p2);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-base);
+    }
+
+    &__error {
+        @include mixins.p2;
+
+        margin: 0;
+        padding-left: var(--input-padding-x);
+        color: var(--color-error);
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+        overflow-y: auto;
+
+        &__dialog {
+            padding: 52px 24px 24px;
+        }
+
+        &__close {
+            right: 24px;
+        }
+
+        &__actions {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 16px;
+
+        &__textarea {
+            font-size: var(--font-size-mobile-p1);
+        }
+
+        &__textareaLabel,
+        &__textareaSupportingText {
+            font-size: var(--font-size-mobile-p2);
+        }
+    }
+}
+
+@keyframes external-registration-modal-root-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes external-registration-modal-overlay-in {
+    from {
+        background: rgb(0 0 0 / 0%);
+    }
+
+    to {
+        background: rgb(0 0 0 / 35%);
+    }
+}
+
+@keyframes external-registration-modal-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

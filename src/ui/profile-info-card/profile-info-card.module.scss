@@ -1,0 +1,25 @@
+@use '@/styles/mixins' as mixins;
+
+.profileInfoCard {
+    display: grid;
+    gap: 16px;
+    padding: 32px;
+    border-radius: 8px;
+    background: var(--color-surface);
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__content {
+        display: grid;
+        gap: 8px;
+    }
+
+    @media (max-width: 375px) {
+        padding: 24px;
+    }
+}

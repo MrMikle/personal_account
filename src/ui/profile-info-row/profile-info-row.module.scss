@@ -1,0 +1,26 @@
+@use '@/styles/mixins' as mixins;
+
+.profileInfoRow {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgb(58 58 58 / 16%);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &__label {
+        @include mixins.p2;
+
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    &__value {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+}

@@ -1,0 +1,99 @@
+@use '@/styles/mixins' as mixins;
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    &__pages {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    &__page,
+    &__arrow {
+        @include mixins.smooth-transition;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            color: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.35;
+        }
+    }
+
+    &__page,
+    &__ellipsis {
+        @include mixins.p1;
+
+        min-width: 12px;
+        color: var(--color-text-primary);
+        text-align: center;
+    }
+
+    &__page {
+        &--active {
+            color: var(--color-primary);
+        }
+    }
+
+    &__arrow {
+        width: 6px;
+        height: 8px;
+    }
+
+    &__arrowIcon {
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__arrow--previous {
+        .pagination__arrowIcon {
+            mask-image: url('/icons/chevrons/chevron-black-left.svg');
+        }
+    }
+
+    &__arrow--next {
+        .pagination__arrowIcon {
+            mask-image: url('/icons/chevrons/chevron-black-right.svg');
+        }
+    }
+
+    &__ellipsis {
+        user-select: none;
+    }
+
+    @media (max-width: 375px) {
+        gap: 16px;
+
+        &__pages {
+            gap: 14px;
+        }
+    }
+}

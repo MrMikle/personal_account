@@ -1,0 +1,194 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventsFilterPanel {
+    --text-field-background: var(--color-surface);
+
+    display: grid;
+    gap: 20px;
+    padding: 32px;
+    border-radius: var(--radius-base);
+    background: var(--color-surface);
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        align-self: center;
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__toggle {
+        @include mixins.smooth-transition;
+        @include mixins.button-text;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        min-height: 32px;
+        padding: 6px 8px;
+        gap: 8px;
+        border: 1px solid var(--color-primary);
+        border-radius: var(--radius-base);
+        background: var(--color-primary);
+        color: var(--color-text-inverse);
+        cursor: pointer;
+
+        text-transform: none;
+        letter-spacing: 0;
+
+        &:hover {
+            background: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+        }
+
+        &:active {
+            background: var(--color-primary-active);
+            border-color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &--expanded {
+            background: transparent;
+            color: var(--color-primary);
+
+            &:hover {
+                color: var(--color-primary-hover);
+                background: transparent;
+                border-color: var(--color-primary-hover);
+                box-shadow: inset 0 0 0 1px currentColor;
+            }
+
+            &:active {
+                color: var(--color-primary-active);
+                background: transparent;
+                border-color: var(--color-primary-active);
+            }
+        }
+    }
+
+    &__toggleIcon {
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask-image: url('/icons/common/filters.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__form {
+        display: grid;
+        row-gap: 0;
+        transition: row-gap var(--transition-duration-base) var(--transition-timing-base);
+
+        &--expanded {
+            row-gap: 16px;
+        }
+    }
+
+    &__searchRow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    &__searchButton {
+        @include mixins.smooth-transition;
+        @include mixins.button-text;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        min-height: var(--input-height);
+        padding: var(--button-padding-y) var(--button-padding-x);
+        border: 1px solid var(--color-primary);
+        border-radius: var(--button-radius);
+        background: var(--color-primary);
+        color: var(--color-text-inverse);
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+        }
+
+        &:active {
+            background: var(--color-primary-active);
+            border-color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__filtersContainer {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            grid-template-rows var(--transition-duration-base) var(--transition-timing-base),
+            opacity var(--transition-duration-base) var(--transition-timing-base),
+            visibility var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__filtersContainer--expanded {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &__filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        min-height: 0;
+        overflow: visible;
+        padding-top: 2px;
+    }
+
+    &__select,
+    &__dateField {
+        width: 100%;
+    }
+
+    @media (max-width: 600px) {
+        padding: 24px;
+
+        &__searchRow {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__searchButton {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 16px;
+
+        &__header {
+            align-items: flex-start;
+        }
+
+        &__filters {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+    }
+}

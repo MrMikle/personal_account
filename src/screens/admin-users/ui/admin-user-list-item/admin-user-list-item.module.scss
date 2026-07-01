@@ -1,0 +1,67 @@
+@use '@/styles/mixins' as mixins;
+
+.adminUserListItem {
+    @include mixins.smooth-transition;
+
+    display: grid;
+    min-width: 0;
+    padding: 8px 24px;
+    gap: 4px;
+    border-bottom: 1px solid var(--color-divider);
+    border-left: 2px solid transparent;
+    color: var(--color-text-primary);
+    text-decoration: none;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover,
+    &:active {
+        border-left-color: var(--color-primary);
+        background: #3a3a3a05;
+    }
+
+    &:focus-visible {
+        @include mixins.focus-ring;
+    }
+
+    &__name {
+        @include mixins.p1;
+
+        color: var(--color-text-primary);
+    }
+
+    &__details {
+        display: grid;
+        min-width: 0;
+    }
+
+    &__detail {
+        @include mixins.p2;
+
+        display: flex;
+        align-items: baseline;
+        min-width: 0;
+        gap: 4px;
+    }
+
+    &__label {
+        flex: 0 0 auto;
+        color: var(--color-text-muted);
+    }
+
+    &__value {
+        min-width: 0;
+        color: var(--color-text-primary);
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 450px) {
+        padding: 8px 16px;
+    }
+
+    @media (max-width: 375px) {
+        padding-inline: 14px 12px;
+    }
+}

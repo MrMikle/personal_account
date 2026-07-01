@@ -1,0 +1,141 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventLinkModal {
+    --text-field-background: var(--color-surface);
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: admin-event-link-modal-root-in 0.2s ease both;
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        border: none;
+        background: rgb(0 0 0 / 35%);
+        cursor: pointer;
+        animation: admin-event-link-modal-overlay-in 0.2s ease both;
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: min(100%, 520px);
+        padding: 52px 40px 40px;
+        gap: 20px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        box-shadow: 0 20px 60px rgb(0 0 0 / 14%);
+        animation: admin-event-link-modal-dialog-in 0.22s ease both;
+    }
+
+    &__close {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: 24px;
+        right: 40px;
+        width: 15px;
+        height: 15px;
+        padding: 0;
+        border: none;
+        background: var(--color-text-primary);
+        cursor: pointer;
+        mask-image: url('/icons/common/close.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &:hover {
+            background: var(--color-primary-hover);
+        }
+
+        &:active {
+            background: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0;
+        text-align: center;
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 4px;
+
+        &--withRemove {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 520px) {
+        overflow-y: auto;
+
+        &__dialog {
+            padding-inline: 24px;
+        }
+
+        &__close {
+            right: 24px;
+        }
+
+        &__actions,
+        &__actions--withRemove {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 16px;
+
+        &__dialog {
+            padding: 52px 24px 24px;
+        }
+    }
+}
+
+@keyframes admin-event-link-modal-root-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes admin-event-link-modal-overlay-in {
+    from {
+        background: rgb(0 0 0 / 0%);
+    }
+
+    to {
+        background: rgb(0 0 0 / 35%);
+    }
+}
+
+@keyframes admin-event-link-modal-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

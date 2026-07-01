@@ -1,0 +1,261 @@
+@use '@/styles/mixins' as mixins;
+
+@mixin skeleton-block($background: var(--color-surface), $highlight: var(--color-background)) {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-base);
+    background: $background;
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, $highlight, transparent);
+        content: '';
+        opacity: 0.65;
+        transform: translateX(-100%);
+        animation: skeleton-loading 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes skeleton-loading {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.eventDetailsPageSkeleton {
+    display: grid;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 24px;
+
+    &__header {
+        display: grid;
+        gap: 24px;
+        margin-bottom: 4px;
+    }
+
+    &__pageTitle {
+        @include skeleton-block;
+
+        width: 220px;
+        height: 48px;
+    }
+
+    &__breadcrumbs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__breadcrumbItem,
+    &__breadcrumbCurrent {
+        @include skeleton-block;
+
+        height: 20px;
+    }
+
+    &__breadcrumbItem {
+        width: 72px;
+    }
+
+    &__breadcrumbCurrent {
+        width: 180px;
+    }
+
+    &__breadcrumbSeparator {
+        @include skeleton-block;
+
+        width: 6px;
+        height: 20px;
+        border-radius: 2px;
+    }
+
+    &__titleRow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 24px;
+    }
+
+    &__title {
+        @include skeleton-block;
+
+        width: min(100%, 520px);
+        height: 36px;
+    }
+
+    &__button {
+        @include skeleton-block;
+
+        width: 244px;
+        height: var(--button-height);
+    }
+
+    &__card {
+        display: grid;
+        padding: 32px;
+        gap: 20px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+    }
+
+    &__descriptionSection {
+        display: grid;
+        gap: 16px;
+    }
+
+    &__descriptionHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    &__descriptionTitle {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        width: 140px;
+        height: 28px;
+    }
+
+    &__chevron {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        width: 16px;
+        height: 16px;
+    }
+
+    &__descriptionText {
+        display: grid;
+        gap: 8px;
+    }
+
+    &__descriptionLine {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        width: 100%;
+        height: 20px;
+        border-radius: 4px;
+
+        &--short {
+            width: 64%;
+        }
+    }
+
+    &__picture {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        --event-details-skeleton-picture-ratio: 1024 / 280;
+
+        width: 100%;
+        aspect-ratio: var(--event-details-skeleton-picture-ratio);
+    }
+
+    &__info {
+        display: grid;
+    }
+
+    &__infoRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0;
+        border-top: 1px solid var(--color-divider);
+    }
+
+    &__infoItem {
+        display: grid;
+        align-content: start;
+        gap: 8px;
+        min-width: 0;
+        padding: 16px 0;
+    }
+
+    &__label {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        width: 180px;
+        height: 18px;
+        border-radius: 4px;
+    }
+
+    &__value {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        width: 240px;
+        max-width: 80%;
+        height: 22px;
+        border-radius: 4px;
+    }
+
+    &__map {
+        @include skeleton-block(var(--color-background), var(--color-surface));
+
+        min-width: 0;
+        height: 160px;
+        margin: 16px 0;
+    }
+
+    @media (max-width: 1200px) {
+        padding-top: 64px;
+
+        &__picture {
+            --event-details-skeleton-picture-ratio: 1024 / 320;
+        }
+    }
+
+    @media (max-width: 900px) {
+        &__titleRow {
+            grid-template-columns: 1fr;
+        }
+
+        &__button {
+            width: 244px;
+        }
+
+        &__picture {
+            --event-details-skeleton-picture-ratio: 760 / 300;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__card {
+            padding: 24px;
+        }
+
+        &__picture {
+            --event-details-skeleton-picture-ratio: 488 / 260;
+        }
+
+        &__map {
+            grid-column: 1 / -1;
+            margin-top: 0;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding-top: 72px;
+
+        &__header {
+            gap: 16px;
+        }
+
+        &__button {
+            width: 100%;
+        }
+
+        &__card {
+            padding: 20px;
+        }
+
+        &__picture {
+            --event-details-skeleton-picture-ratio: 311 / 220;
+        }
+
+        &__infoRow {
+            grid-template-columns: 1fr;
+        }
+    }
+}

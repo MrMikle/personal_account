@@ -1,0 +1,144 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventStatusSelect {
+    position: relative;
+    width: fit-content;
+
+    &__trigger {
+        @include mixins.smooth-transition;
+        @include mixins.p1;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        padding: 5px 12px;
+        gap: 10px;
+        border: none;
+        border-radius: var(--radius-base);
+        color: var(--color-text-inverse);
+        cursor: pointer;
+        white-space: nowrap;
+
+        &--active {
+            background: var(--color-event-status-active);
+        }
+
+        &--finished {
+            background: var(--color-event-status-finished);
+        }
+
+        &--draft {
+            background: var(--color-event-status-draft);
+        }
+
+        &--archive {
+            background: var(--color-event-status-archive);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__chevron {
+        width: 12px;
+        height: 8px;
+        background: currentColor;
+        mask-image: url('/icons/chevrons/chevron-black-down.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition: transform var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        z-index: var(--z-index-dropdown);
+        display: grid;
+        grid-template-rows: 0fr;
+        width: max-content;
+        min-width: calc(100% + 8px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-50%);
+        transition:
+            grid-template-rows var(--transition-duration-base) var(--transition-timing-base),
+            opacity var(--transition-duration-base) var(--transition-timing-base);
+    }
+
+    &__dropdown--open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    &__dropdownInner {
+        display: grid;
+        width: 100%;
+        min-height: 0;
+        padding: 6px;
+        gap: 6px;
+        overflow: hidden;
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        box-sizing: border-box;
+    }
+
+    &__option {
+        @include mixins.smooth-transition;
+        @include mixins.p1;
+
+        width: 100%;
+        min-height: 30px;
+        padding: 5px 12px;
+        border: none;
+        border-radius: var(--radius-base);
+        color: var(--color-text-inverse);
+        cursor: pointer;
+        white-space: nowrap;
+
+        &--active {
+            background: var(--color-event-status-active);
+        }
+
+        &--finished {
+            background: var(--color-event-status-finished);
+        }
+
+        &--draft {
+            background: var(--color-event-status-draft);
+        }
+
+        &--archive {
+            background: var(--color-event-status-archive);
+        }
+
+        &:hover {
+            filter: brightness(0.96);
+        }
+
+        &:active {
+            filter: brightness(0.92);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &--open {
+        .adminEventStatusSelect__chevron {
+            transform: rotate(180deg);
+        }
+    }
+
+    &--disabled {
+        @include mixins.disabled-state;
+
+        opacity: 0.6;
+    }
+}

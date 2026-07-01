@@ -1,0 +1,30 @@
+.eventMap {
+    min-width: 0;
+    padding: 16px 0;
+
+    &__viewport {
+        --map-hidden-ui-height: 110px;
+
+        position: relative;
+        width: 100%;
+        height: var(--event-map-height, 160px);
+        overflow: hidden;
+        border-radius: var(--radius-base);
+        background: var(--color-background);
+    }
+
+    &__frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: calc(100% + var(--map-hidden-ui-height));
+        border: none;
+    }
+
+    @media (max-width: 600px) {
+        grid-column: 1 / -1;
+        padding-top: 0;
+    }
+}

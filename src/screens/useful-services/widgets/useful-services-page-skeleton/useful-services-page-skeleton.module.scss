@@ -1,0 +1,168 @@
+.usefulServicesPageSkeleton {
+    display: grid;
+    gap: 32px;
+
+    &__list {
+        display: grid;
+        gap: 24px;
+    }
+
+    &__card {
+        display: grid;
+        grid-template-areas:
+            'title empty action'
+            'logo content content';
+        grid-template-columns: clamp(140px, 15vw, 200px) minmax(0, 1fr) auto;
+        gap: 20px 40px;
+        padding: 28px 32px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+    }
+
+    &__title {
+        grid-area: title;
+        width: 70%;
+        height: 20px;
+        border-radius: 6px;
+    }
+
+    &__logo {
+        grid-area: logo;
+        align-self: center;
+        justify-self: center;
+        width: 52.5px;
+        height: 52.5px;
+        border-radius: 8px;
+    }
+
+    &__content {
+        grid-area: content;
+        display: grid;
+        min-width: 0;
+        gap: 18px;
+    }
+
+    &__description,
+    &__terms {
+        display: grid;
+        gap: 10px;
+    }
+
+    &__termsTitle {
+        width: 180px;
+        height: 17px;
+        border-radius: 4px;
+    }
+
+    &__line {
+        width: 100%;
+        height: 17px;
+        border-radius: 4px;
+
+        &--short {
+            width: 58%;
+        }
+
+        &--medium {
+            width: 76%;
+        }
+    }
+
+    &__button {
+        grid-area: action;
+        width: 157px;
+        height: 32px;
+        border-radius: var(--radius-base);
+    }
+
+    &__pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    &__paginationPages {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    &__paginationArrow,
+    &__paginationPage {
+        border-radius: 999px;
+    }
+
+    &__paginationArrow {
+        width: 16px;
+        height: 16px;
+    }
+
+    &__paginationPage {
+        width: 14px;
+        height: 17px;
+    }
+
+    &__title,
+    &__logo,
+    &__termsTitle,
+    &__line,
+    &__button,
+    &__paginationArrow,
+    &__paginationPage {
+        background: linear-gradient(90deg, #e4e4e4 0%, #f3f3f3 50%, #e4e4e4 100%);
+        background-size: 200% 100%;
+        animation: useful-services-skeleton-loading 1.2s ease-in-out infinite;
+    }
+
+    @media (max-width: 700px) {
+        &__card {
+            grid-template-areas:
+                'logo'
+                'title'
+                'content'
+                'action';
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 28px 24px;
+        }
+
+        &__title {
+            width: 60%;
+        }
+
+        &__button {
+            width: 157px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        gap: 32px;
+
+        &__list {
+            gap: 24px;
+        }
+
+        &__card {
+            padding: 24px;
+        }
+
+        &__pagination {
+            gap: 16px;
+        }
+
+        &__paginationPages {
+            gap: 14px;
+        }
+    }
+}
+
+@keyframes useful-services-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}

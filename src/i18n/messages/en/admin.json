@@ -1,0 +1,276 @@
+{
+    "title": "Administration",
+    "home": "Home",
+    "cards": {
+        "users": {
+            "title": "Users",
+            "description": "A section for managing system user data. Here you can find a student or employee and work with their profile: personal details, contacts, avatar, and student or employee information."
+        },
+        "usefulServices": {
+            "title": "Useful services",
+            "description": "A section for managing services available to users in the personal account. Administrators can create new useful services, edit existing ones, and remove outdated items."
+        },
+        "events": {
+            "title": "Events",
+            "description": "A section for managing university events. Here you can create, edit, and delete events, update their status, configure the format, dates, location, or online link."
+        }
+    },
+    "usersPage": {
+        "title": "Users",
+        "searchPlaceholder": "Enter full name",
+        "searchButton": "Search",
+        "toggleAlphabet": "Show or hide alphabet",
+        "loading": "Loading users...",
+        "loadError": "Failed to load users",
+        "forbiddenError": "Access denied",
+        "empty": "No users found",
+        "birthDateLabel": "Date of birth:",
+        "emailLabel": "Email:",
+        "pagination": "Users pagination",
+        "previousPage": "Previous page",
+        "nextPage": "Next page"
+    },
+
+    "userDetailsPage": {
+        "user": "User",
+        "loading": "Loading user...",
+        "loadError": "Failed to load user",
+        "forbiddenError": "Access denied",
+        "physicalPersonData": "Personal data",
+        "avatarUpdateSuccess": "User avatar has been updated",
+        "avatarUpdateFailed": "Failed to update user avatar",
+        "avatarInvalidFile": "Choose an image file"
+    },
+
+    "usefulServicesPage": {
+        "title": "Useful services",
+        "addService": "Add service",
+        "link": "Link",
+        "category": "Type",
+        "description": "Description",
+        "termsOfDistribution": "Terms of distribution",
+        "edit": "Edit service",
+        "delete": "Delete service",
+        "expand": "Expand service",
+        "collapse": "Collapse service",
+        "loading": "Loading services...",
+        "loadError": "Failed to load useful services",
+        "forbiddenError": "Access denied",
+        "empty": "No useful services found",
+        "createSuccess": "Service has been added",
+        "createError": "Failed to add service",
+        "updateSuccess": "Service has been updated",
+        "updateError": "Failed to update service",
+        "deleteSuccess": "Service has been deleted",
+        "deleteError": "Failed to delete service",
+        "pagination": "Useful services pagination",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "categories": {
+            "ForAll": "General",
+            "Students": "Student",
+            "Employees": "Employee"
+        },
+        "form": {
+            "createTitle": "Add service",
+            "editTitle": "Edit service",
+            "title": "Service name",
+            "link": "Link",
+            "category": "Type",
+            "description": "Description",
+            "termsOfDistribution": "Terms of distribution",
+            "logo": "Logo",
+            "uploadLogo": "Upload image",
+            "removeLogo": "Remove image",
+            "save": "Save",
+            "cancel": "Cancel",
+            "close": "Close",
+            "titleRequired": "Enter service name",
+            "categoryRequired": "Select service type",
+            "linkRequired": "Enter link",
+            "descriptionRequired": "Enter description",
+            "termsOfDistributionRequired": "Enter terms of distribution"
+        },
+        "deleteConfirm": {
+            "title": "Delete service?",
+            "description": "The service will be deleted permanently.",
+            "confirm": "Delete",
+            "cancel": "Cancel",
+            "close": "Close delete confirmation dialog"
+        }
+    },
+
+    "eventsPage": {
+        "title": "Events",
+        "addEvent": "Add event",
+        "loadError": "Failed to load events",
+        "empty": "No events found",
+        "actionsNotImplemented": "Event management form will be added in the next step",
+        "pagination": "Events pagination",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "calendar": "Calendar",
+        "clearDate": "Clear date",
+        "filters": {
+            "title": "Search panel",
+            "toggle": "Filters",
+            "search": "Search",
+            "eventName": "Event name",
+            "status": "Status",
+            "allStatuses": "All statuses",
+            "eventType": "Event type",
+            "allTypes": "All types",
+            "eventFormat": "Event format",
+            "allFormats": "All formats",
+            "eventDate": "Event date",
+            "eventDatePlaceholder": "Choose date"
+        },
+        "card": {
+            "edit": "Edit event",
+            "delete": "Delete event",
+            "eventType": "Event type",
+            "auditory": "Audience",
+            "eventDates": "Event date(s)",
+            "eventFormat": "Event format",
+            "startTime": "Start time",
+            "endTime": "End time"
+        },
+        "statuses": {
+            "Actual": "Active",
+            "InProcess": "In progress",
+            "Finished": "Finished",
+            "Archive": "Archive",
+            "Draft": "Draft"
+        },
+        "types": {
+            "Open": "Open",
+            "Close": "Closed"
+        },
+        "formats": {
+            "Online": "Online",
+            "Offline": "Offline"
+        },
+        "auditories": {
+            "All": "All",
+            "Students": "Students",
+            "Employees": "Employees"
+        },
+
+        "details": {
+            "loading": "Loading event...",
+            "loadError": "Failed to load event",
+            "statusUpdateSuccess": "Event status has been updated",
+            "statusUpdateError": "Failed to update event status",
+            "description": "Description",
+            "eventType": "Event type",
+            "auditory": "Target audience",
+            "eventDates": "Event date(s)",
+            "eventFormat": "Event format",
+            "link": "Link",
+            "address": "Address",
+            "longitude": "Longitude",
+            "latitude": "Latitude",
+            "map": "Event map",
+            "includeInDigest": "Include event in digest",
+            "digestText": "Digest text",
+            "author": "Event author",
+            "registrationRequired": "Registration required",
+            "registrationLastDate": "Registration end date",
+            "innerParticipants": "Internal participants",
+            "externalParticipants": "External participants",
+            "additionalInfo": "Additional information",
+            "yes": "Yes",
+            "no": "No"
+        },
+
+        "forbiddenError": "Access denied",
+        "deleteSuccess": "Event has been deleted",
+        "deleteError": "Failed to delete event",
+        "deleteConfirm": {
+            "title": "Delete event?",
+            "description": "The event will be deleted permanently.",
+            "confirm": "Delete",
+            "cancel": "Cancel",
+            "close": "Close delete confirmation dialog"
+        },
+
+        "form": {
+            "createTitle": "Create event",
+            "editTitle": "Edit event",
+            "loadError": "Failed to load event",
+            "createSuccess": "Event has been created",
+            "createError": "Failed to create event",
+            "updateSuccess": "Event has been updated",
+            "updateError": "Failed to update event",
+            "title": "Event title",
+            "description": "Event description",
+            "dateFrom": "Start date",
+            "dateTo": "End date",
+            "datePlaceholder": "DD.MM.YY",
+            "dateTimePlaceholder": "DD.MM.YY HH:MM",
+            "time": "Time",
+            "eventType": "Event type",
+            "auditory": "Target audience",
+            "eventFormat": "Event format",
+            "link": "Link",
+            "addressSection": "Event address",
+            "address": "Address",
+            "longitude": "Longitude",
+            "latitude": "Latitude",
+            "registrationRequired": "Registration required",
+            "registrationLastDate": "Registration end date",
+            "includeInDigest": "Include event in digest",
+            "digestText": "Digest text",
+            "notificationText": "Event notification",
+            "files": "Files",
+            "uploadPicture": "Upload image",
+            "removePicture": "Remove image",
+            "save": "Save",
+            "cancel": "Cancel",
+            "validation": {
+                "titleRequired": "Enter event title",
+                "dateFromRequired": "Select start date",
+                "dateToRequired": "Select end date",
+                "dateEndAfterStart": "End date must be later than start date",
+                "eventTypeRequired": "Select event type",
+                "auditoryRequired": "Select target audience",
+                "formatRequired": "Select event format",
+                "linkRequired": "Enter a link for the online event",
+                "addressRequired": "Enter event address",
+                "longitudeRequired": "Could not determine address longitude",
+                "latitudeRequired": "Could not determine address latitude",
+                "registrationLastDateRequired": "Select registration end date",
+                "digestTextRequired": "Enter digest text"
+            },
+            "richText": {
+                "blockFormat": "Block format",
+                "linkPrompt": "Enter link",
+                "blocks": {
+                    "paragraph": "Text",
+                    "heading3": "Subtitle",
+                    "heading4": "Small heading",
+                    "quote": "Quote"
+                },
+                "buttons": {
+                    "bold": "Bold",
+                    "italic": "Italic",
+                    "underline": "Underline",
+                    "strike": "Strikethrough",
+                    "unorderedList": "Bulleted list",
+                    "orderedList": "Numbered list",
+                    "link": "Link",
+                    "removeFormat": "Clear formatting"
+                },
+                "linkDialog": {
+                    "title": "Add link",
+                    "label": "Link",
+                    "placeholder": "https://example.com",
+                    "save": "Save",
+                    "cancel": "Cancel",
+                    "remove": "Remove link",
+                    "close": "Close add link dialog"
+                }
+            }
+        }
+    }
+}

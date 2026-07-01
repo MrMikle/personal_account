@@ -1,0 +1,40 @@
+.publicLayout {
+    --public-layout-padding-x: 32px;
+    --public-layout-padding-y: 32px;
+    --public-layout-content-max-width: 1600px;
+    --public-layout-content-edge: max(
+        var(--public-layout-padding-x),
+        calc((100% - var(--public-layout-content-max-width)) / 2 + var(--public-layout-padding-x))
+    );
+
+    min-height: 100vh;
+    background: var(--color-background);
+
+    &__body {
+        position: relative;
+        z-index: 0;
+        min-width: 0;
+        padding: var(--public-layout-padding-y) var(--public-layout-padding-x);
+    }
+
+    &__language {
+        position: absolute;
+        top: var(--public-layout-padding-y);
+        right: var(--public-layout-content-edge);
+        z-index: var(--z-index-dropdown);
+        transform: translateX(24px);
+    }
+
+    &__content {
+        min-width: 0;
+    }
+
+    @media (max-width: 375px) {
+        --public-layout-padding-x: 16px;
+        --public-layout-padding-y: 24px;
+
+        &__language {
+            transform: none;
+        }
+    }
+}

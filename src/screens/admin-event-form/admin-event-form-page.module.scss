@@ -1,0 +1,301 @@
+@use '@/styles/mixins' as mixins;
+
+.adminEventFormPage {
+    display: grid;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 24px;
+    color: var(--color-text-primary);
+
+    &__header {
+        display: grid;
+        gap: 24px;
+    }
+
+    &__title {
+        @include mixins.h1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__breadcrumbs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__breadcrumbLink,
+    &__breadcrumbCurrent,
+    &__breadcrumbSeparator {
+        @include mixins.p2;
+
+        margin: 0;
+    }
+
+    &__breadcrumbLink {
+        @include mixins.smooth-transition;
+
+        color: var(--color-text-primary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+
+        &:active {
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__breadcrumbCurrent {
+        color: var(--color-primary);
+    }
+
+    &__breadcrumbSeparator {
+        color: var(--color-text-primary);
+    }
+
+    &__subtitle {
+        @include mixins.h2;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__card {
+        --text-field-background: var(--color-surface);
+
+        display: grid;
+        width: 100%;
+        padding: 28px 32px;
+        gap: 16px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+    }
+
+    &__dateRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    &__dateWithSwitch {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px;
+    }
+
+    &__datePicker,
+    &__registrationDate {
+        width: 100%;
+    }
+
+    &__fieldError {
+        @include mixins.p2;
+
+        margin: -8px 0 0;
+        padding-left: var(--input-padding-x);
+        color: var(--color-error);
+    }
+
+    &__typeAudienceRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+
+        &--single {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &__section,
+    &__switchSection,
+    &__filesSection {
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+    }
+
+    &__sectionTitle {
+        @include mixins.h4;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    &__coordinatesRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    &__pictureField {
+        @include mixins.smooth-transition;
+        @include mixins.p1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 70px;
+        padding: 16px;
+        gap: 14px;
+        border: 1px dashed var(--color-border-strong);
+        border-radius: var(--input-radius);
+        background: transparent;
+        color: var(--color-text-muted);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-primary-hover);
+            color: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            border-color: var(--color-primary-active);
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.4;
+        }
+    }
+
+    &__pictureIcon {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        background: currentColor;
+        mask-image: url('/icons/admin/upload-image.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__pictureName {
+        min-width: 0;
+        overflow: hidden;
+        color: var(--color-text-primary);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__picturePlaceholder {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__pictureRemove {
+        @include mixins.smooth-transition;
+
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        background: var(--color-text-primary);
+        cursor: pointer;
+        mask-image: url('/icons/admin/remove-file.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &:hover {
+            background: var(--color-primary-hover);
+        }
+
+        &:active {
+            background: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(220px, max-content));
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 32px;
+
+        > * {
+            width: 100%;
+            min-width: 220px;
+        }
+    }
+
+    &__message {
+        @include mixins.p1;
+
+        margin: 0;
+        color: var(--color-text-primary);
+    }
+
+    @media (max-width: 1200px) {
+        padding-top: 64px;
+    }
+
+    @media (max-width: 600px) {
+        &__card {
+            padding: 24px;
+        }
+
+        &__dateRow {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__actions {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            justify-content: stretch;
+            gap: 12px;
+
+            > * {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    }
+
+    @media (max-width: 470px) {
+        &__title {
+            font-size: var(--font-size-mobile-h1);
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding-top: 72px;
+
+        &__header {
+            gap: 16px;
+        }
+
+        &__card {
+            padding: 20px;
+        }
+
+        &__dateWithSwitch {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        &__coordinatesRow {
+            gap: 12px;
+        }
+    }
+}

@@ -1,0 +1,89 @@
+@use '@/styles/mixins' as mixins;
+
+.profileWorkSection {
+    display: grid;
+    gap: 24px;
+
+    &__group,
+    &__post {
+        display: grid;
+        gap: 12px;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+        text-align: left;
+
+        &:hover {
+            .profileWorkSection__chevron {
+                background: var(--color-primary-hover);
+            }
+        }
+
+        &:active {
+            .profileWorkSection__chevron {
+                background: var(--color-primary-active);
+            }
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__title {
+        min-width: 0;
+        margin: 0;
+        color: var(--color-text-primary);
+        font-size: var(--font-size-h4);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-base);
+    }
+
+    &__chevron {
+        flex-shrink: 0;
+        width: 14px;
+        height: 8px;
+        margin-left: auto;
+        background: var(--color-primary);
+        mask-image: url('/icons/chevrons/chevron-blue-down.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition:
+            background-color var(--transition-duration-base) var(--transition-timing-base),
+            transform var(--transition-duration-base) var(--transition-timing-base);
+
+        &--open {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__collapsible {
+        display: grid;
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transition:
+            grid-template-rows var(--transition-duration-base) var(--transition-timing-base),
+            opacity var(--transition-duration-base) var(--transition-timing-base);
+
+        &--collapsed {
+            grid-template-rows: 0fr;
+            opacity: 0;
+        }
+    }
+
+    &__collapsibleInner {
+        min-height: 0;
+        overflow: hidden;
+    }
+}

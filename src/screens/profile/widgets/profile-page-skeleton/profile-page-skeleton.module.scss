@@ -1,0 +1,266 @@
+.profilePageSkeleton {
+    display: grid;
+    gap: 0;
+
+    &__layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    &__summary {
+        display: grid;
+        flex: 0 1 clamp(250px, 31vw, 493px);
+        width: clamp(250px, 31vw, 493px);
+        gap: 24px;
+    }
+
+    &__main {
+        display: grid;
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 24px;
+    }
+
+    &__avatar,
+    &__card,
+    &__details {
+        border-radius: 8px;
+        background: var(--color-surface);
+    }
+
+    &__avatar {
+        aspect-ratio: 493 / 459;
+    }
+
+    &__card {
+        display: grid;
+        gap: 16px;
+        padding: 32px;
+    }
+
+    &__rows,
+    &__fieldRows {
+        display: grid;
+        gap: 8px;
+    }
+
+    &__row {
+        display: grid;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgb(58 58 58 / 8%);
+    }
+
+    &__details {
+        overflow: hidden;
+    }
+
+    &__tabs {
+        display: flex;
+        align-items: center;
+        min-height: 64px;
+        gap: 16px;
+        padding: 0 40px;
+        border-bottom: 1px solid rgb(58 58 58 / 8%);
+    }
+
+    &__detailsContent {
+        display: grid;
+        gap: 16px;
+        padding: 40px;
+    }
+
+    &__sectionHeader {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 14px;
+        align-items: center;
+        gap: 64px;
+    }
+
+    &__fieldRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 64px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgb(58 58 58 / 8%);
+    }
+
+    &__fieldItem {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    &__name,
+    &__cardTitle,
+    &__label,
+    &__value,
+    &__tab,
+    &__sectionTitle,
+    &__sectionStatus,
+    &__chevron {
+        background: linear-gradient(90deg, #e4e4e4 0%, #f3f3f3 50%, #e4e4e4 100%);
+        background-size: 200% 100%;
+        animation: profile-skeleton-loading 1.2s ease-in-out infinite;
+    }
+
+    &__name {
+        width: min(520px, 70%);
+        height: 48px;
+        border-radius: 8px;
+
+        &--mobile {
+            display: none;
+        }
+    }
+
+    &__cardTitle {
+        width: 160px;
+        height: 24px;
+        border-radius: 6px;
+    }
+
+    &__label {
+        width: 42%;
+        height: 17px;
+        border-radius: 4px;
+    }
+
+    &__value {
+        width: 72%;
+        height: 19px;
+        border-radius: 4px;
+    }
+
+    &__tab {
+        width: 130px;
+        height: 24px;
+        border-radius: 6px;
+    }
+
+    &__sectionTitle,
+    &__sectionStatus {
+        height: 20px;
+        border-radius: 6px;
+    }
+
+    &__sectionTitle {
+        width: 150px;
+    }
+
+    &__sectionStatus {
+        width: 190px;
+    }
+
+    &__chevron {
+        width: 14px;
+        height: 8px;
+        border-radius: 999px;
+    }
+
+    @media (max-width: 900px) {
+        gap: 21px;
+
+        &__name {
+            &--desktop {
+                display: none;
+            }
+
+            &--mobile {
+                display: block;
+            }
+        }
+    }
+
+    @media (max-width: 750px) {
+        &__sectionHeader {
+            grid-template-columns: minmax(0, 1fr) 14px;
+            gap: 8px;
+        }
+
+        &__sectionStatus {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+
+        &__chevron {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        &__fieldRow {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 670px) and (min-width: 601px) {
+        &__tabs {
+            justify-content: center;
+            padding: 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__layout {
+            flex-direction: column;
+        }
+
+        &__summary,
+        &__main {
+            width: 100%;
+        }
+
+        &__avatar {
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        &__tabs {
+            justify-content: flex-start;
+            padding: 0 40px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        &__avatar {
+            width: 75%;
+        }
+    }
+
+    @media (max-width: 450px) {
+        &__avatar {
+            width: 87.5%;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__avatar {
+            width: 100%;
+        }
+
+        &__card {
+            padding: 24px;
+        }
+
+        &__tabs {
+            min-height: 56px;
+            padding: 0 24px;
+        }
+
+        &__detailsContent {
+            padding: 24px;
+        }
+    }
+}
+
+@keyframes profile-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}

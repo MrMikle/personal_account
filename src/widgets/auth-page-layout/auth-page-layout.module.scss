@@ -1,0 +1,101 @@
+.authPageLayout {
+    --auth-illustration-width: 781px;
+    --auth-content-width: 622px;
+    --auth-column-gap: 72px;
+    --auth-shift-y: -24px;
+    --auth-layout-width: calc(
+        var(--auth-illustration-width) + var(--auth-content-width) + var(--auth-column-gap)
+    );
+
+    min-height: 100vh;
+    background: var(--color-background);
+
+    &__body {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, var(--auth-illustration-width)) minmax(
+                0,
+                var(--auth-content-width)
+            );
+        align-content: center;
+        align-items: end;
+        width: min(100% - 48px, var(--auth-layout-width));
+        min-height: 100vh;
+        margin: 0 auto;
+        column-gap: var(--auth-column-gap);
+        padding: 96px 0;
+    }
+
+    &__language {
+        position: absolute;
+        top: 52px;
+        right: 0;
+        z-index: var(--z-index-dropdown);
+    }
+
+    &__illustration {
+        justify-self: end;
+        width: 100%;
+        max-width: var(--auth-illustration-width);
+        height: auto;
+        transform: translateY(var(--auth-shift-y));
+    }
+
+    &__content {
+        justify-self: end;
+        width: 100%;
+        min-width: 0;
+        max-width: var(--auth-content-width);
+        transform: translateY(var(--auth-shift-y));
+    }
+
+    @media (max-width: 1400px) {
+        &__body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(100% - 48px, var(--auth-content-width));
+            padding: 96px 0 48px;
+        }
+
+        &__language {
+            top: 24px;
+            right: 0;
+        }
+
+        &__illustration {
+            width: min(520px, 100%);
+            margin-bottom: 32px;
+            transform: none;
+        }
+
+        &__content {
+            width: 100%;
+            max-width: var(--auth-content-width);
+            transform: none;
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__body {
+            align-items: stretch;
+            width: calc(100% - 32px);
+            padding: 0 0 40px;
+        }
+
+        &__language {
+            top: 20px;
+            right: 0;
+        }
+
+        &__illustration {
+            width: 350px;
+            max-width: calc(100vw - 18px);
+            margin: 58px auto 24px;
+        }
+
+        &__content {
+            width: 100%;
+        }
+    }
+}

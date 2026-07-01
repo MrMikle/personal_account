@@ -1,0 +1,16 @@
+{
+    "mainMenu": "Main menu",
+    "profile": "Profile",
+    "admin": "Administration",
+    "certificates": "Certificates",
+    "usefulServices": "Useful services",
+    "events": "Events",
+    "showProfileActions": "Show profile actions",
+    "hideProfileActions": "Hide profile actions",
+    "logout": "Sign out",
+    "expand": "Expand menu",
+    "collapse": "Collapse menu",
+    "openMenu": "Open menu",
+    "logoutSuccess": "Signed out successfully",
+    "logoutFailed": "Could not sign out"
+}

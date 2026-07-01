@@ -1,0 +1,59 @@
+@use '@/styles/mixins' as mixins;
+
+.profileTabs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 64px;
+    padding: 0 40px;
+    border-bottom: 1px solid rgb(58 58 58 / 16%);
+
+    &__button {
+        @include mixins.smooth-transition;
+        @include mixins.h3;
+
+        min-height: 64px;
+        padding: 0 8px;
+        border: none;
+        border-bottom: 3px solid transparent;
+        background: transparent;
+        color: var(--color-text-muted);
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:not(:disabled):hover,
+        &:not(:disabled):active {
+            color: var(--color-primary);
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.45;
+        }
+
+        &--active {
+            border-bottom-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+    }
+
+    @media (max-width: 650px) and (min-width: 601px) {
+        justify-content: center;
+        padding: 0;
+    }
+
+    @media (max-width: 600px) {
+        justify-content: flex-start;
+        padding: 0 40px;
+    }
+
+    @media (max-width: 375px) {
+        min-height: 56px;
+        padding: 0 24px;
+
+        &__button {
+            min-height: 56px;
+        }
+    }
+}

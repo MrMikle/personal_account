@@ -1,0 +1,339 @@
+@use '@/styles/mixins' as mixins;
+
+.adminUsefulServiceFormModal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: admin-useful-service-form-modal-root-in 0.2s ease both;
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        border: none;
+        background: rgb(0 0 0 / 35%);
+        cursor: pointer;
+        animation: admin-useful-service-form-modal-overlay-in 0.2s ease both;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    &__dialog {
+        --text-field-background: var(--color-surface);
+
+        position: relative;
+        z-index: 1;
+        width: min(100%, 620px);
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        padding: 52px 40px 40px;
+        border-radius: var(--radius-base);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        animation: admin-useful-service-form-modal-dialog-in 0.22s ease both;
+    }
+
+    &__close {
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: 24px;
+        right: 40px;
+        width: 15px;
+        height: 15px;
+        padding: 0;
+        border: none;
+        background: var(--color-text-primary);
+        cursor: pointer;
+        mask-image: url('/icons/common/close.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &:hover:not(:disabled) {
+            background: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            background: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.4;
+        }
+    }
+
+    &__title {
+        @include mixins.h3;
+
+        margin: 0 0 24px;
+        text-align: center;
+    }
+
+    &__form {
+        display: grid;
+        gap: 16px;
+    }
+
+    &__textareaField {
+        display: inline-flex;
+        flex-direction: column;
+        gap: var(--input-gap);
+        color: var(--color-text-primary);
+    }
+
+    &__textareaField {
+        &:not(&--error):not(&--disabled) {
+            &:hover,
+            &:focus-within {
+                .adminUsefulServiceFormModal__textareaControl {
+                    border-color: var(--color-border-strong);
+                }
+
+                .adminUsefulServiceFormModal__textareaLabel {
+                    color: var(--color-text-secondary);
+                }
+            }
+        }
+
+        &--error {
+            .adminUsefulServiceFormModal__textareaControl {
+                border-color: var(--color-error);
+            }
+
+            .adminUsefulServiceFormModal__textareaLabel,
+            .adminUsefulServiceFormModal__textarea,
+            .adminUsefulServiceFormModal__supportingText {
+                color: var(--color-error);
+            }
+        }
+
+        &--disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.4;
+        }
+    }
+
+    &__textareaControl {
+        @include mixins.smooth-transition;
+
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        min-height: var(--input-height);
+        border: var(--input-border-width) solid var(--color-border-default);
+        border-radius: var(--input-radius);
+        background: transparent;
+    }
+
+    &__textareaLabel {
+        @include mixins.p2;
+        @include mixins.smooth-transition;
+
+        position: absolute;
+        top: 0;
+        left: var(--input-padding-x);
+        z-index: 2;
+        padding: 0 4px;
+        background: var(--text-field-background, var(--color-background));
+        color: var(--color-text-label);
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    &__textarea {
+        @include mixins.p1;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 112px;
+        padding: var(--input-padding-y) var(--input-padding-x);
+        resize: vertical;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text-primary);
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__supportingText {
+        @include mixins.p2;
+        @include mixins.smooth-transition;
+
+        margin: 0;
+        padding-left: var(--input-padding-x);
+        color: var(--color-error);
+    }
+
+    &__logoField {
+        @include mixins.smooth-transition;
+        @include mixins.p1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 70px;
+        min-width: 0;
+        padding: 16px;
+        gap: 14px;
+        border: 1px dashed var(--color-border-strong);
+        border-radius: var(--input-radius);
+        background: transparent;
+        color: var(--color-text-muted);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-primary-hover);
+            color: var(--color-primary-hover);
+        }
+
+        &:active:not(:disabled) {
+            border-color: var(--color-primary-active);
+            color: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &:disabled {
+            @include mixins.disabled-state;
+
+            opacity: 0.4;
+        }
+    }
+
+    &__logoIcon {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        background: currentColor;
+        mask-image: url('/icons/admin/upload-image.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    &__logoName {
+        min-width: 0;
+        overflow: hidden;
+        color: var(--color-text-primary);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__logoPlaceholder {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__logoRemove {
+        @include mixins.smooth-transition;
+
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        background: var(--color-text-primary);
+        cursor: pointer;
+        mask-image: url('/icons/admin/remove-file.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &:hover {
+            background: var(--color-primary-hover);
+        }
+
+        &:active {
+            background: var(--color-primary-active);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+        overflow-y: auto;
+
+        &__dialog {
+            width: min(100%, 510px);
+            max-height: none;
+            padding: 52px 40px 40px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        &__dialog {
+            padding-inline: 24px;
+        }
+
+        &__close {
+            right: 24px;
+        }
+    }
+
+    @media (max-width: 375px) {
+        padding: 16px;
+
+        &__dialog {
+            padding: 52px 24px 24px;
+        }
+    }
+}
+
+@keyframes admin-useful-service-form-modal-root-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes admin-useful-service-form-modal-overlay-in {
+    from {
+        background: rgb(0 0 0 / 0%);
+    }
+
+    to {
+        background: rgb(0 0 0 / 35%);
+    }
+}
+
+@keyframes admin-useful-service-form-modal-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
